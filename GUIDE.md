@@ -3,10 +3,14 @@
 LocalAnaDos lets you play **Another Eidos of Dragon Vein R** on a private server, alone or with friends.
 Everyone needs their own installed copy of the game. Nothing in the game folder is changed.
 
+**Get the game (free, official):** [anothereidos-r.com](https://anothereidos-r.com/en/) →
+[Windows installer](https://api.anothereidos-r.net/download/Windows/AnaDosSetup.exe). Install it and start it once so it downloads its files.
+
 ---
 
 ## I want to play on a friend's server
 
+0. Install the game from the official site (link above) if you don't have it.
 1. Open the address your friend gave you in a browser, for example `http://100.64.1.2:10035/`.
 2. Click **Create account**. Type an email (or any user name), a password (8+ characters) and the
    **invite code** your friend gave you.
@@ -31,7 +35,7 @@ Next time: open **LocalAnaDos.exe** → **Play**. Keep its window open while you
 
 1. Go to the **Releases** page of this GitHub repo and download **LocalAnaDos-Server.zip**. Unzip it.
 2. Install **Python 3.12+** from python.org (tick *Add python.exe to PATH*).
-3. Start the game once normally so it downloads its files. Close it.
+3. Install the game from the [official site](https://anothereidos-r.com/en/) and start it once normally so it downloads its files. Close it.
 4. Open **LocalAnaDos.exe** in the server folder, tab **Host my server**, press **Play**.
    The first start installs Python packages and downloads the game data (a minute or two).
 

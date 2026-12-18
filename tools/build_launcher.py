@@ -13,7 +13,7 @@ def main() -> int:
     args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed",
             "--name", "LocalAnaDos",
             "--add-data", os.path.join(ROOT, "proxy", "proxy_redirect.py") + os.pathsep + ".",
-            "--distpath", os.path.join(ROOT, "dist"),
+            "--distpath", os.environ.get("LAD_DIST") or os.path.join(ROOT, "dist"),
             "--workpath", os.path.join(ROOT, "build", "pyinstaller"),
             "--specpath", os.path.join(ROOT, "build"),
             os.path.join(ROOT, "launcher", "launcher.py")]
@@ -21,7 +21,7 @@ def main() -> int:
     if os.path.exists(icon):
         args[5:5] = ["--icon", icon, "--add-data", icon + os.pathsep + "."]
     r = subprocess.run(args, cwd=ROOT)
-    exe = os.path.join(ROOT, "dist", "LocalAnaDos.exe")
+    exe = os.path.join(os.environ.get("LAD_DIST") or os.path.join(ROOT, "dist"), "LocalAnaDos.exe")
     if r.returncode == 0 and os.path.exists(exe):
         print(f"Built {exe} ({os.path.getsize(exe) // 1024} KB)")
         return 0

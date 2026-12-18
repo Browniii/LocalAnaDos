@@ -4,7 +4,8 @@ A private server and launcher for **Another Eidos of Dragon Vein R** (Windows PC
 or host it for a few friends. Everyone uses their own installed copy of the game; no game files are included here
 or changed on your PC.
 
-**→ [Simple guide](GUIDE.md)**
+**→ [Simple guide](GUIDE.md)** · **Get the game (free, official):** [anothereidos-r.com](https://anothereidos-r.com/en/) ·
+[Windows installer](https://api.anothereidos-r.net/download/Windows/AnaDosSetup.exe)
 
 ## Downloads (Releases page)
 

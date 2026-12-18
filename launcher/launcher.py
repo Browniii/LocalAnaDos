@@ -35,6 +35,7 @@ SETTINGS = os.path.join(APP_DIR, "settings.json")
 LOG_DIR = os.path.join(APP_DIR, "logs")
 CA_CER = os.path.join(os.path.expanduser("~"), ".mitmproxy", "mitmproxy-ca-cert.cer")
 NO_WINDOW = 0x08000000  # CREATE_NO_WINDOW
+GAME_SITE = "https://anothereidos-r.com/en/"
 GAME_GUESSES = [r"D:\Games\AnaDos\anados.exe", r"C:\Games\AnaDos\anados.exe", r"E:\Games\AnaDos\anados.exe",
                 os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "AnaDos", "anados.exe"),
                 os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "AnaDos", "anados.exe")]
@@ -214,7 +215,7 @@ class Launcher:
         r = self.root
         r.title(APP_NAME)
         r.configure(bg=BG)
-        r.geometry("480x600")
+        r.geometry("480x660")
         r.resizable(False, False)
         head = tk.Frame(r, bg=BG)
         head.pack(fill="x", padx=24, pady=(22, 12))
@@ -273,6 +274,7 @@ class Launcher:
             tip = tk.Label(inner, text="Log in in the game with the email and password from the account page.",
                            font=F_BODY, fg=INK3, bg=PANEL, anchor="w", justify="left", wraplength=390)
             tip.pack(fill="x", pady=(14, 0))
+            self._game_link(inner)
         else:
             self._dot_rows(inner, (("server", "Server"), ("online", "Friends can connect"),
                                    ("proxy", "Connection helper"), ("game", "Game")))
@@ -287,7 +289,16 @@ class Launcher:
                 self._btn(grid, t, c).grid(row=i // 2, column=i % 2, sticky="ew", padx=(0 if i % 2 == 0 else 4, 4 if i % 2 == 0 else 0), pady=(0, 8))
             self.host_hint = tk.Label(inner, text="", font=F_BODY, fg=INK3, bg=PANEL, anchor="w", justify="left", wraplength=390)
             self.host_hint.pack(fill="x", pady=(6, 0))
+            self._game_link(inner)
         self.refresh(once=True)
+
+    def _game_link(self, parent):
+        l = tk.Label(parent, text="No game yet? Get it free from the official site  \u2197", font=F_BODY, fg=INK2, bg=PANEL,
+                     anchor="w", cursor="hand2")
+        l.pack(fill="x", pady=(8, 0))
+        l.bind("<Button-1>", lambda e: webbrowser.open(GAME_SITE))
+        l.bind("<Enter>", lambda e: l.config(fg=INK))
+        l.bind("<Leave>", lambda e: l.config(fg=INK2))
 
     def _dot_rows(self, parent, rows):
         box = tk.Frame(parent, bg=PANEL, highlightthickness=1, highlightbackground=LINE)
@@ -372,6 +383,10 @@ class Launcher:
                 return c
         if not ask:
             return ""
+        if not self.ask_yes(APP_NAME, "Is the game installed on this PC?\n\nYes: pick its anados.exe.\n"
+                                      "No: the official download page opens; install the game, start it once, then press Play again."):
+            webbrowser.open(GAME_SITE)
+            raise RuntimeError("Install the game from the official site, start it once, then press Play again.")
         ev, box = threading.Event(), {}
 
         def pick():
