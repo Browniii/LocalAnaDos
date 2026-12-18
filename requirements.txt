@@ -1,0 +1,6 @@
+# LocalAnaDos server (python -m server.app). The launcher installs these on first start.
+fastapi>=0.110
+uvicorn>=0.29
+# icon/text extraction from the game's local asset cache (tools/extract_icons.py, extract_localize.py)
+UnityPy>=1.20
+Pillow>=10

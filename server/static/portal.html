@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocalAnaDos — Account</title>
+<style>
+@font-face{font-family:"GM Sans";src:url(/admin/static/fonts/FiraSans-Regular.woff) format("woff");font-weight:400;font-display:block}
+@font-face{font-family:"GM Sans";src:url(/admin/static/fonts/FiraSans-SemiBold.woff) format("woff");font-weight:600;font-display:block}
+@font-face{font-family:"GM Display";src:url(/admin/static/fonts/Anton-Regular.woff) format("woff");font-weight:400;font-display:block}
+@font-face{font-family:"GM Mono";src:url(/admin/static/fonts/AnonymousPro-Regular.woff) format("woff");font-weight:400;font-display:block}
+:root{--bg:#07080a;--panel:#0f1115;--panel-2:#14171c;--ink:#fff;--ink-2:rgba(255,255,255,.62);--ink-3:rgba(255,255,255,.42);
+  --line:rgba(255,255,255,.1);--ok:#7fd3a0;--bad:#ff8f8f;--ease:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 14px/1.5 "GM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;justify-content:center;padding:56px 20px}
+.wrap{width:100%;max-width:440px;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.wrap.ready{opacity:1;transform:none}
+header{margin:0 0 22px}
+h1{font:400 34px/1 "GM Display",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.server{display:inline-block;font:400 13px/1 "GM Mono",monospace;color:var(--ink-2);border:1px solid var(--line);padding:6px 9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.server b{display:inline-block;width:7px;height:7px;background:var(--ok);margin-right:8px;vertical-align:1px}
+.server.off b{background:var(--bad)}
+section{background:var(--panel);border:1px solid var(--line);padding:26px 26px 24px;position:relative;margin:0 0 16px}
+section::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:2px;background:#fff}
+h2{font:600 11px/1 "GM Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px}
+.tabs{display:flex;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:0 0 12px;font:600 11px/1 "GM Sans";letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);position:relative;transition:color .2s}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff;transform:scaleX(0);transition:transform .35s var(--ease)}
+.tabs button.on{color:var(--ink)}
+.tabs button.on::after{transform:scaleX(1)}
+label{display:block;font:600 10px/1 "GM Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+input{width:100%;height:38px;margin:0 0 16px;padding:0 11px;font:inherit;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);outline:none}
+input:focus{border-color:rgba(255,255,255,.4)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;height:40px;text-align:center;background:#fff;color:#000;font:600 11px/40px "GM Sans";letter-spacing:.24em;text-transform:uppercase;transition:background .15s;white-space:nowrap}
+.btn:hover{background:#d9d9d9}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);line-height:38px}
+.btn.ghost:hover{border-color:rgba(255,255,255,.4)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.msg{min-height:21px;margin:12px 0 0;font-size:13px}
+.msg.bad{color:var(--bad)} .msg.good{color:var(--ok)}
+.note{color:var(--ink-3);font-size:13px;margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:0 0 20px}
+.stats div{padding:12px 14px;border-left:1px solid var(--line);min-width:0}
+.stats div:first-child{border-left:0}
+.stats span{display:block;font:600 9px/1 "GM Sans";letter-spacing:.28em;text-transform:uppercase;color:var(--ink-3);margin:0 0 7px}
+.stats strong{display:block;font:400 20px/1 "GM Display";letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ol{margin:0;padding:0 0 0 0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 0 12px 34px;color:var(--ink-2)}
+ol li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid var(--line);font:600 11px/22px "GM Sans";text-align:center;color:var(--ink)}
+ol li b{color:var(--ink);font-weight:600}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 16px}
+.who strong{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who a{color:var(--ink-3);font-size:12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.who a:hover{color:var(--ink)}
+details summary{cursor:pointer;color:var(--ink-2);font-size:13px;list-style:none;margin-top:16px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";color:var(--ink-3)}
+details[open] summary::before{content:"– "}
+details form{margin-top:14px}
+[hidden]{display:none!important}
+a.plain{color:var(--ink);text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header>
+    <h1>LocalAnaDos</h1>
+    <div class="server" id="server"><b></b><span id="serverTxt">Connecting…</span></div>
+  </header>
+
+  <!-- signed out -->
+  <section id="auth" hidden>
+    <div class="tabs"><button class="on" data-tab="login" type="button">Sign in</button><button data-tab="register" type="button">Create account</button></div>
+    <form id="fLogin" autocomplete="on">
+      <label for="lEmail">Email or user name</label>
+      <input id="lEmail" name="username" autocomplete="username" required maxlength="200">
+      <label for="lPw">Password</label>
+      <input id="lPw" type="password" name="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <form id="fReg" hidden autocomplete="on">
+      <label for="rEmail">Email or user name</label>
+      <input id="rEmail" name="username" autocomplete="username" required maxlength="200">
+      <label for="rPw">Password</label>
+      <input id="rPw" type="password" name="new-password" autocomplete="new-password" required>
+      <label for="rPw2">Password again</label>
+      <input id="rPw2" type="password" autocomplete="new-password" required>
+      <label for="rInv">Invite code</label>
+      <input id="rInv" autocomplete="off" required maxlength="40" placeholder="From the host, e.g. 3F9A-C21B-77D0">
+      <button class="btn" type="submit">Create account</button>
+    </form>
+    <p class="msg" id="authMsg"></p>
+    <p class="note" id="authNote">Use a password you don't use anywhere else. It is stored only as a salted hash on the host's PC.</p>
+  </section>
+
+  <!-- signed in -->
+  <section id="acct" hidden>
+    <div class="who"><strong id="whoName"></strong><a id="signOut">Sign out</a></div>
+    <div class="stats">
+      <div><span>Name</span><strong id="sName">—</strong></div>
+      <div><span>Level</span><strong id="sLevel">—</strong></div>
+      <div><span>Heroes</span><strong id="sHeroes">—</strong></div>
+    </div>
+    <h2>Play on this server</h2>
+    <ol>
+      <li>Install the game from its official site if you don't have it.</li>
+      <li><b>Download the launcher</b> below and unzip it anywhere.</li>
+      <li>Open <b>LocalAnaDos.exe</b> and press <b>Play</b>. The first time, click <b>Yes</b> when Windows asks to trust a certificate.</li>
+      <li>In the game press <b>Login</b> with this same email and password.</li>
+    </ol>
+    <a class="btn" id="dlConnect" href="/downloads/connect">Download launcher</a>
+    <div class="row"><a class="btn ghost" id="openGm" href="/admin">GM panel</a><a class="btn ghost" id="openGh" target="_blank" rel="noopener noreferrer">Host your own</a></div>
+    <details>
+      <summary>Change password</summary>
+      <form id="fPw">
+        <label for="pCur">Current password</label>
+        <input id="pCur" type="password" autocomplete="current-password" required>
+        <label for="pNew">New password</label>
+        <input id="pNew" type="password" autocomplete="new-password" required>
+        <button class="btn" type="submit">Change password</button>
+      </form>
+    </details>
+    <p class="msg" id="acctMsg"></p>
+  </section>
+
+  <!-- host your own (always) -->
+  <section id="hostSec" hidden>
+    <h2>Run your own server</h2>
+    <p class="note" style="margin:0 0 16px">Download the server pack from GitHub, unzip it and open <b>LocalAnaDos.exe</b>. It has buttons to start the server, launch the game and open the admin panel.</p>
+    <a class="btn ghost" id="ghLink" target="_blank" rel="noopener noreferrer">Open the download page</a>
+  </section>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+let ST = null;
+async function call(path, body){
+  const r = await fetch(path, {method: body ? "POST" : "GET", credentials: "same-origin",
+    headers: body ? {"Content-Type": "application/json"} : {}, body: body ? JSON.stringify(body) : undefined});
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  if (!r.ok || j.ok === false) throw new Error(j.error || ("Server error " + r.status));
+  return j;
+}
+function msg(el, text, good){ el.textContent = text || ""; el.className = "msg " + (good ? "good" : "bad"); }
+function busy(form, on){ form.querySelectorAll("button,input").forEach(x => x.disabled = on); }
+
+async function load(){
+  try { ST = await call("/account/api/status"); }
+  catch(e){ $("#server").classList.add("off"); $("#serverTxt").textContent = "Server not reachable"; $("#wrap").classList.add("ready"); return; }
+  $("#serverTxt").textContent = ST.address || location.host;
+  if (!ST.online) { $("#server").classList.add("off"); }
+  const me = ST.me;
+  $("#auth").hidden = !!me; $("#acct").hidden = !me;
+  if (me) {
+    $("#whoName").textContent = me.host ? "Host" : me.email;
+    $("#sName").textContent = me.name || "—";
+    $("#sLevel").textContent = me.level ?? "—";
+    $("#sHeroes").textContent = me.heroes ?? 0;
+    $("#openGm").hidden = !me.gm;
+    $("#openGh").hidden = !ST.releases;
+    if (ST.releases) $("#openGh").href = ST.releases;
+    $("#openGm").parentElement.style.gridTemplateColumns = (me.gm && ST.releases) ? "1fr 1fr" : "1fr";
+  } else {
+    if (!ST.registration) { $('[data-tab="register"]').hidden = true; }
+    $("#rPw").placeholder = `At least ${ST.min_password} characters`;
+  }
+  $("#hostSec").hidden = !ST.releases || !!me;
+  if (ST.releases) $("#ghLink").href = ST.releases;
+  $("#wrap").classList.add("ready");
+}
+
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+  $("#fLogin").hidden = b.dataset.tab !== "login"; $("#fReg").hidden = b.dataset.tab !== "register";
+  msg($("#authMsg"), "");
+});
+$("#fLogin").onsubmit = async e => {
+  e.preventDefault(); const f = e.target; busy(f, true);
+  try { await call("/account/api/login", {email: $("#lEmail").value.trim(), password: $("#lPw").value}); $("#lPw").value = ""; await load(); }
+  catch(err){ msg($("#authMsg"), err.message); }
+  busy(f, false);
+};
+$("#fReg").onsubmit = async e => {
+  e.preventDefault(); const f = e.target;
+  if ($("#rPw").value !== $("#rPw2").value) { msg($("#authMsg"), "The two passwords are different."); return; }
+  busy(f, true);
+  try { await call("/account/api/register", {email: $("#rEmail").value.trim(), password: $("#rPw").value, password2: $("#rPw2").value, invite: $("#rInv").value.trim()});
+        f.reset(); await load(); msg($("#acctMsg"), "Account created. Use the same login in the game.", true); }
+  catch(err){ msg($("#authMsg"), err.message); }
+  busy(f, false);
+};
+$("#fPw").onsubmit = async e => {
+  e.preventDefault(); const f = e.target; busy(f, true);
+  try { await call("/account/api/password", {current: $("#pCur").value, new: $("#pNew").value}); f.reset(); msg($("#acctMsg"), "Password changed. Other devices were signed out.", true); }
+  catch(err){ msg($("#acctMsg"), err.message); }
+  busy(f, false);
+};
+$("#signOut").onclick = async () => { try { await call("/account/api/logout", {}); } catch(e) {} location.reload(); };
+load();
+</script>
+</body>
+</html>

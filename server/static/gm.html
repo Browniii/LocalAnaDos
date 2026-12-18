@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GM</title>
+<style>
+@font-face{font-family:"GM Sans";src:url(/admin/static/fonts/FiraSans-Regular.woff) format("woff");font-weight:400;font-display:block}
+@font-face{font-family:"GM Sans";src:url(/admin/static/fonts/FiraSans-Medium.woff) format("woff");font-weight:500;font-display:block}
+@font-face{font-family:"GM Sans";src:url(/admin/static/fonts/FiraSans-SemiBold.woff) format("woff");font-weight:600;font-display:block}
+@font-face{font-family:"GM Sans";src:url(/admin/static/fonts/FiraSans-Bold.woff) format("woff");font-weight:700;font-display:block}
+@font-face{font-family:"GM Mono";src:url(/admin/static/fonts/AnonymousPro-Regular.woff) format("woff");font-weight:400;font-display:block}
+@font-face{font-family:"GM Mono";src:url(/admin/static/fonts/AnonymousPro-Bold.woff) format("woff");font-weight:700;font-display:block}
+@font-face{font-family:"GM Display";src:url(/admin/static/fonts/Anton-Regular.woff) format("woff");font-weight:400;font-display:block}
+
+:root{
+  --bg:#07080a; --rail:#0b0d10; --panel:#0f1115; --panel-2:#14171c; --hover:#191d23;
+  --ink:#fff; --ink-2:rgba(255,255,255,.62); --ink-3:rgba(255,255,255,.42); --ink-4:rgba(255,255,255,.26);
+  --line:rgba(255,255,255,.1); --line-2:rgba(255,255,255,.06);
+  --accent:#e9b85a; --ok:#9fe3b0; --danger:#e0262b;
+  --r0:#6b7079; --r1:#8b9099; --r2:#9fb2a2; --r3:#7fb0d6; --r4:#b49be6; --r5:#e9b85a; --r6:#ffd77a; --r7:#ff8a73;
+  --f-ui:"GM Sans",sans-serif; --f-mono:"GM Mono",monospace; --f-display:"GM Display",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.7,0,.2,1); --ease-exit:cubic-bezier(.7,0,.8,.3);
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 13px/1.4 var(--f-ui);-webkit-font-smoothing:antialiased}
+button{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;color:inherit;text-align:center}
+button:disabled{opacity:.28;cursor:default}
+input,select{font:inherit;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);height:32px;padding:0 10px;outline:none;border-radius:0}
+input:focus,select:focus{border-color:rgba(255,255,255,.4)}
+input[type=range]{padding:0;height:20px;background:none;border:0;accent-color:#fff}
+img{border:0;display:block}
+.num{font-family:var(--f-mono);font-feature-settings:"tnum","zero"}
+.label{font:600 10px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3)}
+.hidden{display:none!important}
+
+/* ---------- shell ---------- */
+#app{display:grid;grid-template-columns:232px 1fr;height:100vh;opacity:0;transition:opacity .4s var(--ease)}
+#app.ready{opacity:1}
+#rail{background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0}
+
+/* profile block */
+.prof{position:relative;margin:16px 14px 6px;padding:14px 14px 12px;background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:background .2s}
+.prof::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:2px;background:#fff}
+.prof:hover{background:var(--hover)}
+.prof .pname{font:600 15px/1.2 var(--f-ui);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prof .psub{color:var(--ink-3);font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prof .pchev{position:absolute;right:12px;top:14px;color:var(--ink-3);font-size:11px}
+
+nav{display:flex;flex-direction:column;padding:12px 0;gap:1px;flex:1;overflow:auto}
+nav button{display:flex;align-items:center;gap:12px;height:38px;padding:0 18px 0 20px;text-align:left;color:var(--ink-2);font:500 13px/38px var(--f-ui);position:relative;transition:color .2s,background .2s}
+nav button::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;background:#fff;transform:scaleY(0);transition:transform .35s var(--ease)}
+nav button:hover{color:#fff;background:rgba(255,255,255,.03)}
+nav button.on{color:#fff;background:rgba(255,255,255,.05)}
+nav button.on::before{transform:scaleY(1)}
+nav .nk{margin-left:auto;font:400 11px var(--f-mono);color:var(--ink-4)}
+nav .sep{height:1px;background:var(--line-2);margin:10px 18px}
+.rail-foot{padding:12px 18px 16px;border-top:1px solid var(--line-2);color:var(--ink-4);font-size:11px;line-height:1.5}
+.dot{display:inline-block;width:6px;height:6px;background:var(--ok);margin-right:7px;vertical-align:1px}
+.dot.off{background:var(--danger)}
+
+/* top bar */
+#top{height:64px;flex:none;display:flex;align-items:center;gap:0;border-bottom:1px solid var(--line);padding:0 0 0 24px}
+#top h1{font:400 24px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;margin:0;width:220px;flex:none;white-space:nowrap}
+.cur{display:flex;align-items:center;gap:10px;height:64px;padding:0 20px;border-left:1px solid var(--line-2);flex:none}
+.cur img{width:26px;height:26px;object-fit:contain}
+.cur .v{font:700 15px/1 var(--f-mono);font-feature-settings:"tnum","zero";min-width:84px}
+.cur .k{font:600 9px/1 var(--f-ui);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-4);margin-top:5px}
+#top .grow{flex:1}
+.kbd{font:400 11px var(--f-mono);color:var(--ink-4);border:1px solid var(--line);padding:2px 6px;margin-left:8px}
+
+#view{flex:1;min-height:0;overflow:auto;position:relative}
+.page{padding:22px 24px 120px;animation:pagein .45s var(--ease)}
+@keyframes pagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* toolbar */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{position:relative;width:300px;flex:none}
+.search input{width:100%;padding-left:32px;height:36px}
+.search svg{position:absolute;left:10px;top:11px;opacity:.45}
+.seg{display:flex;border:1px solid var(--line);height:32px;flex:none}
+.seg button{height:30px;padding:0 12px;font:600 10px/30px var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);border-right:1px solid var(--line);white-space:nowrap;transition:background .15s,color .15s}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:rgba(255,255,255,.06);color:#fff}
+.seg button.on{background:#fff;color:#000}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{height:28px;padding:0 10px;border:1px solid var(--line);font:500 12px/26px var(--f-ui);color:var(--ink-2);white-space:nowrap;transition:all .15s}
+.chip:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.chip.on{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);color:#fff}
+.tools .count{margin-left:auto;color:var(--ink-3);font:400 12px var(--f-mono)}
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;padding:12px 14px;background:var(--panel);border:1px solid var(--line-2)}
+.frow{display:flex;align-items:center;gap:12px}
+.frow .label{width:72px;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border:1px solid var(--line);font:600 10px/30px var(--f-ui);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.88);transition:background .15s,color .15s,border-color .15s}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn.primary{background:#fff;color:#000;border-color:#fff}
+.btn.primary:hover:not(:disabled){background:#d9d9d9;color:#000}
+.btn.danger{border-color:rgba(224,38,43,.5);color:#ff8f8f}
+.btn.danger:hover:not(:disabled){background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn.sm{height:26px;padding:0 9px;font-size:9px;line-height:24px}
+
+/* card grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.card{position:relative;display:flex;gap:10px;align-items:center;padding:8px 10px 8px 8px;background:var(--panel);border:1px solid var(--line-2);cursor:pointer;transition:background .15s,border-color .15s;min-width:0;height:72px;user-select:none}
+.card:hover{background:var(--hover);border-color:var(--line)}
+.card.sel{border-color:#fff;background:#1a1e25}
+.card.sel::after{content:"";position:absolute;right:6px;top:6px;width:8px;height:8px;background:#fff}
+.card.na{opacity:.45}
+#ctx{position:fixed;z-index:60;min-width:220px;background:#0f1216;border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.55);padding:4px 0;display:none;opacity:0;transform:translateY(-4px);transition:opacity .14s cubic-bezier(.2,.7,.2,1),transform .14s cubic-bezier(.2,.7,.2,1)}
+#ctx.on{display:block;opacity:1;transform:none}
+#ctx .ch{padding:8px 14px 6px;font:600 11px/1.2 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+#ctx button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:18px;padding:7px 14px;background:none;border:0;color:var(--text);font:500 13px/1.2 var(--f-ui);text-align:left;cursor:pointer}
+#ctx button:hover{background:var(--hover)}
+#ctx button.danger{color:var(--bad,#ff6b6b)}
+#ctx button kbd{font:11px var(--f-mono);color:var(--dim)}
+#ctx hr{border:0;border-top:1px solid var(--line-2);margin:4px 0}
+.mform{display:grid;grid-template-columns:22px 130px 1fr;gap:10px 10px;align-items:center;margin:6px 0 4px}
+.mform input[type=number]{width:100%}
+.mform .lab{font:500 13px var(--f-ui)}
+.mform select{width:100%}
+.mnote{font:12px/1.5 var(--f-ui);color:var(--dim);margin-top:10px}
+.card .ic{width:54px;height:54px;flex:none;background:#14171c;position:relative;overflow:hidden}
+.card .ic img{width:100%;height:100%;object-fit:cover}
+.card .rb{position:absolute;left:0;top:0;bottom:0;width:3px}
+.card .meta{min-width:0;flex:1}
+.card .nm{font:600 13px/1.2 var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tt{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.card .bt{display:flex;gap:8px;align-items:center;margin-top:5px;font:400 11px var(--f-mono);color:var(--ink-3);white-space:nowrap}
+.card .own{color:var(--ok)}
+.r0{color:var(--r0)}.r1{color:var(--r1)}.r2{color:var(--r2)}.r3{color:var(--r3)}.r4{color:var(--r4)}.r5{color:var(--r5)}.r6{color:var(--r6)}.r7{color:var(--r7)}
+.b0{background:var(--r0)}.b1{background:var(--r1)}.b2{background:var(--r2)}.b3{background:var(--r3)}.b4{background:var(--r4)}.b5{background:var(--r5)}.b6{background:var(--r6)}.b7{background:var(--r7)}
+
+/* list rows (items) */
+.split{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.cats{position:sticky;top:0;display:flex;flex-direction:column;border:1px solid var(--line-2);background:var(--panel)}
+.cats button{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 12px;text-align:left;font:500 12px/32px var(--f-ui);color:var(--ink-2);border-bottom:1px solid var(--line-2);white-space:nowrap;transition:background .15s,color .15s}
+.cats button:last-child{border-bottom:0}
+.cats button:hover{background:var(--hover);color:#fff}
+.cats button.on{background:#fff;color:#000}
+.cats button .n{font:400 11px var(--f-mono);opacity:.6}
+.rows{display:flex;flex-direction:column;border:1px solid var(--line-2)}
+.row{display:grid;grid-template-columns:44px minmax(180px,1.1fr) minmax(0,1.6fr) 96px 254px;gap:14px;align-items:center;padding:7px 12px;background:var(--panel);border-bottom:1px solid var(--line-2);min-height:58px}
+.row:hover{background:var(--hover)}
+.row img{width:40px;height:40px;object-fit:contain}
+.row .nm{font:600 13px/1.25 var(--f-ui)}
+.row .sub{font:400 11px var(--f-mono);color:var(--ink-4);margin-top:2px}
+.row .ds{font-size:12px;color:var(--ink-3);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .qty{font:700 14px/1 var(--f-mono);text-align:right}
+.row .qty.zero{color:var(--ink-4);font-weight:400}
+.row .act{display:flex;gap:4px;justify-content:flex-end}
+.row .act input{width:72px;height:26px;font:400 12px var(--f-mono);padding:0 6px}
+.more{padding:14px;text-align:center}
+
+/* selection bar */
+#selbar{position:fixed;left:232px;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 24px;background:rgba(9,10,13,.97);border-top:1px solid var(--line);transform:translateY(100%);transition:transform .45s var(--ease);z-index:20}
+#selbar.on{transform:none}
+#selbar .sc{font:700 15px var(--f-mono);margin-right:4px}
+#selbar .grow{flex:1}
+
+/* drawer */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:420px;background:var(--rail);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .5s var(--ease);z-index:30;display:flex;flex-direction:column}
+#drawer.on{transform:none}
+body.drawer-on #toasts{right:440px}
+#drawer .dh{display:flex;gap:16px;padding:22px 22px 18px;border-bottom:1px solid var(--line-2);position:relative}
+#drawer .dh img{width:96px;height:96px;object-fit:cover;background:#14171c;flex:none}
+#drawer .dt{font:600 18px/1.2 var(--f-ui)}
+#drawer .ds{color:var(--ink-3);margin-top:4px}
+#drawer .dx{position:absolute;right:14px;top:12px;width:28px;height:28px;line-height:28px;color:var(--ink-3)}
+#drawer .dx:hover{color:#fff}
+#drawer .db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:18px}
+.field .fl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.field .fv{font:700 13px var(--f-mono)}
+.steps{display:flex;border:1px solid var(--line)}
+.steps button{flex:1;height:30px;font:500 12px/30px var(--f-mono);border-right:1px solid var(--line);color:var(--ink-2);transition:background .15s,color .15s}
+.steps button:last-child{border-right:0}
+.steps button:hover{background:rgba(255,255,255,.08);color:#fff}
+.steps button.on{background:#fff;color:#000}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:12px}
+.kv div:nth-child(odd){color:var(--ink-3)}
+.ranks{display:flex;gap:6px}
+.ranks img{width:64px;height:64px;object-fit:cover;background:#14171c;border:1px solid var(--line-2)}
+#drawer .df{padding:14px 22px;border-top:1px solid var(--line-2);display:flex;gap:8px}
+
+/* panels (overview/account/profiles) */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line-2);padding:18px}
+.panel::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:2px;background:#fff}
+.panel h3{margin:0 0 14px;font:600 10px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-3)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+.stat div{background:var(--panel);padding:14px 14px 12px}
+.stat .v{font:400 28px/1 var(--f-display);letter-spacing:.02em;font-feature-settings:"tnum"}
+.stat .k{margin-top:8px}
+.form{display:grid;grid-template-columns:120px 1fr;gap:10px 14px;align-items:center}
+.form input{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.act-list{display:flex;flex-direction:column}
+.act-list .ai{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.act-list .ai:last-child{border-bottom:0}
+.act-list .ai .t{font-weight:600}
+.act-list .ai .d{font-size:12px;color:var(--ink-3);margin-top:2px}
+.act-list .ai .grow{flex:1}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.toggle:last-child{border-bottom:0}
+.sw{width:38px;height:20px;border:1px solid var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;background:var(--ink-3);transition:transform .3s var(--ease),background .2s}
+.sw.on{background:#fff}
+.sw.on::after{transform:translateX(18px);background:#000}
+
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pcard{position:relative;background:var(--panel);border:1px solid var(--line-2);padding:16px}
+.pcard.on{border-color:rgba(255,255,255,.55)}
+.pcard .tag{position:absolute;right:12px;top:12px;font:600 9px/1 var(--f-ui);letter-spacing:.26em;text-transform:uppercase;background:#fff;color:#000;padding:4px 6px}
+.pcard .pn{font:600 16px/1.2 var(--f-ui)}
+.pcard .pm{color:var(--ink-3);font-size:12px;margin-top:4px}
+.pcard .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;font-size:11px;color:var(--ink-3)}
+.pcard .pg b{display:block;font:700 14px var(--f-mono);color:#fff;margin-bottom:3px}
+
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.pack{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:var(--panel);border:1px solid var(--line-2)}
+.pack .pt{font:600 13px/1.3 var(--f-ui)}
+.pack .pc{display:flex;flex-wrap:wrap;gap:6px}
+.pack .pc span{display:inline-flex;align-items:center;gap:5px;padding:3px 6px 3px 3px;background:var(--panel-2);font-size:11px;color:var(--ink-2)}
+.pack .pc img{width:18px;height:18px;object-fit:contain}
+.pack .pf{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.pack .pp{font:400 11px var(--f-mono);color:var(--ink-4);text-decoration:line-through}
+
+.log{font:400 12px/1.6 var(--f-mono);color:var(--ink-2);max-height:62vh;overflow:auto;border:1px solid var(--line-2);background:var(--panel);padding:10px 14px;white-space:pre-wrap;word-break:break-all}
+.log .u{color:var(--accent)}
+
+/* toasts + modal */
+#toasts{position:fixed;right:20px;bottom:84px;transition:right .5s var(--ease);display:flex;flex-direction:column;gap:8px;z-index:50;pointer-events:none}
+.toast{min-width:280px;max-width:420px;background:#111419;border:1px solid var(--line);padding:11px 14px 11px 16px;position:relative;font-size:13px;animation:tin .45s var(--ease)}
+.toast::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ok)}
+.toast.err::before{background:var(--danger)}
+.toast.out{animation:tout .28s var(--ease-exit) forwards}
+@keyframes tin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateX(16px)}}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+#modal.on{opacity:1;pointer-events:auto}
+#modal .mb{width:420px;background:var(--rail);border:1px solid var(--line);padding:22px;position:relative;transform:translateY(8px);transition:transform .4s var(--ease)}
+#modal.on .mb{transform:none}
+#modal .mb::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:2px;background:#fff}
+#modal h4{margin:0 0 8px;font:600 16px var(--f-ui)}
+#modal p{margin:0 0 16px;color:var(--ink-2)}
+#modal .mi{width:100%;margin-bottom:16px}
+#modal .mf{display:flex;justify-content:flex-end;gap:8px}
+.empty{padding:60px 0;text-align:center;color:var(--ink-3)}
+/* who am I / which save */
+.who{margin:0 14px 4px;padding:10px 12px;border:1px solid var(--line-2);background:var(--panel)}
+.who select{width:100%;margin-top:8px;height:30px}
+.who .wn{font:600 12px/1.3 var(--f-ui);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.rail-foot a:hover{color:#fff}
+/* players page */
+.tblwrap{overflow-x:auto;border:1px solid var(--line-2)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{white-space:nowrap;font:600 9px/1 var(--f-ui);letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line-2);background:var(--panel);vertical-align:middle;white-space:nowrap}
+.tbl tr:hover td{background:var(--hover)}
+.tbl .acts{display:flex;gap:6px;justify-content:flex-end}
+.tag2{display:inline-block;font:600 9px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;padding:4px 6px;border:1px solid var(--line);color:var(--ink-2);margin-right:4px}
+.tag2.admin{border-color:#fff;color:#fff}.tag2.ban{border-color:rgba(224,38,43,.6);color:#ff8f8f}.tag2.on{border-color:rgba(159,227,176,.5);color:var(--ok)}
+.addr{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.addr button{font:400 12px var(--f-mono);border:1px solid var(--line);padding:5px 8px;color:var(--ink-2)}
+.addr button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.hint{color:var(--ink-3);font-size:12px;line-height:1.55;margin:6px 0 0}
+.warn{border-left:2px solid var(--accent);padding:8px 12px;background:rgba(233,184,90,.06);color:var(--ink-2);font-size:12px;line-height:1.5;margin-top:12px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#22262d}::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="rail">
+    <div class="prof" id="profBtn" title="Switch profile">
+      <div class="label" id="profLabel">Profile</div>
+      <div class="pname" id="profName">—</div>
+      <div class="psub" id="profSub">—</div>
+      <div class="pchev">▾</div>
+    </div>
+    <div class="who" id="who"><div class="label">Editing save of</div><div class="wn" id="whoName">—</div><select id="acctSel" class="hidden"></select></div>
+    <nav id="nav"></nav>
+    <div class="rail-foot"><span class="dot" id="srvDot"></span><span id="srvText">Server online</span><br><span id="foot2"></span><br><span id="foot3"></span></div>
+  </aside>
+  <section id="main">
+    <header id="top">
+      <h1 id="pageTitle">Overview</h1>
+      <div class="grow"></div>
+      <div class="cur"><img src="/admin/icon/item/1" alt=""><div><div class="v" id="cDvs">0</div><div class="k" id="kDvs"></div></div></div>
+      <div class="cur"><img src="/admin/icon/item/3" alt=""><div><div class="v" id="cDol">0</div><div class="k" id="kDol"></div></div></div>
+      <div class="cur"><img src="/admin/icon/item/5" alt=""><div><div class="v" id="cSta">0</div><div class="k" id="kSta"></div></div></div>
+    </header>
+    <div id="view"></div>
+  </section>
+</div>
+<div id="selbar"></div>
+<div id="ctx"></div>
+<aside id="drawer"></aside>
+<div id="toasts"></div>
+<div id="modal"><div class="mb" id="modalBox"></div></div>
+
+<script>
+/* All visible strings live here. */
+const TEXT = {
+  nav: {overview:"Overview", heroes:"Heroes", equipment:"Equipment", items:"Items", packs:"Shop packs", account:"Account", profiles:"Profiles", players:"Players & online", traffic:"Traffic"},
+  cur: {dvs:"Dragon stones", doller:"Draco", stamina:"Stamina"},
+  profile: "Profile",
+  online: "Server online", offline: "Server offline",
+  foot: "Changes apply on the next screen load. Return to title to reload a switched profile.",
+  search: "Search name, title, painter, ID…",
+  owned: "Owned", notOwned: "Not owned", all: "All",
+  rarity: "Rarity", cls: "Class", sort: "Sort", category: "Category",
+  sorts: {rarity:"Rarity", name:"Name", id:"ID", owned:"Owned first", qty:"Quantity"},
+  grantMax: "Grant maxed", grantBase: "Grant base", maxSel: "Max selected", remove: "Remove", clear: "Clear",
+  selectAll: "Select all shown", selectOwned: "Select owned", selected: "selected", massEdit: "Mass edit…",
+  ctxOpen: "Open details", ctxSelect: "Select", ctxDeselect: "Deselect", ctxMax: "Max out (rules)", ctxLevel: "Set level…",
+  ctxRank: "Set rank…", ctxLike: "Set intimacy…", ctxBond: "Set bond…", ctxRing: "Give Eternal Ring", ctxRemove: "Remove from save",
+  ctxForSel: n => `Apply to ${n} selected`, levelOf: (lv, mx) => `Lv ${lv}/${mx}`,
+  incOnly: "Increase only (never lower a value)", massTitle: n => `Mass edit · ${n} owned hero(es)`,
+  massNote: "Rank is applied first, then level is capped to that rank's max level, as in the game.",
+  rankN: r => `Rank ${r}`, maxWord: "Max", ring: "Eternal Ring used", bond: "Bond", level2: "Level",
+  askLevel: mx => `Level (1–${mx}, or "max")`, askLike: mx => `Intimacy (0–${mx}, or "max"). Gifts raise it; 100 lets you give the Eternal Ring.`,
+  askBond: mx => `Bond (0–${mx}, or "max"). Earned in battle; gallery scenes need the character's total bond at 100.`, askRank: mx => `Rank (1–${mx}, or "max")`,
+  noArt: "No art in this client — can't be granted",
+  promo: "Rank (promotion)", prof: "Proficiency", skill: "Skill level", like: "Intimacy", exp: "Level",
+  maxLevel: "Max level", favorite: "Favorite", save: "Apply", close: "Close",
+  painter: "Artist", skills: "Skills", region: "Region", id: "ID", copies: "Copies",
+  grantN: "Grant", ownedCount: "owned",
+  categoryAll: "Grant all in category",
+  claim: "Claim free", free: "Free",
+  playerName: "Player name", heroName: "Hero name", comment: "Comment", level: "Player level",
+  stones: "Dragon stones", paid: "Paid stones", draco: "Draco", stamina: "Stamina",
+  sandbox: "Sandbox", freeStamina: "Unlimited stamina", freeGacha: "Free scouts", ssr: "High-rarity boost",
+  bulk: "Bulk actions",
+  bulkItems: [
+    ["all_units","All heroes, maxed","Every hero that has art in this client, at max rank, proficiency, skills and affection."],
+    ["max_owned","Max everything owned","Max rank, level cap of that rank, proficiency +99, skills 7 and intimacy 100 for owned heroes; max owned equipment."],
+    ["all_equipments","All equipment, maxed","One maxed copy of every Eidos equipment."],
+    ["all_items","All items ×999","Every inventory item."],
+    ["gallery","Unlock gallery and stills","All memories, stills and gallery entries."],
+    ["quests","Clear all quests","Marks every chapter cleared."],
+  ],
+  profilesTitle: "Save profiles",
+  newBlank: "New blank profile", copyCurrent: "Copy current", switchTo: "Switch", rename: "Rename", del: "Delete", active: "Active",
+  confirmDelete: n => `Delete profile “${n}”? It is moved to data/profiles/_deleted, so it can be recovered.`,
+  confirmSwitch: n => `Switch to “${n}”? The current save is stored first. In the game, return to the title screen to load it.`,
+  confirmRemove: n => `Remove ${n} hero(es) from this save?`,
+  done: "Done", granted: n => `Granted ${n}`, removed: n => `Removed ${n}`, applied: "Changes applied",
+  purchases: "Recent purchases", counts: "Save", trafficTitle: "Recent game traffic",
+};
+
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => Number(n||0).toLocaleString("en-US");
+const api = async (url, body) => {
+  const headers = {};
+  if (S.acct) headers["X-GM-Account"] = S.acct;  /* admins: whose save to edit ("" = the host's) */
+  const opt = body === undefined ? {headers} : {method:"POST", headers:{...headers, "Content-Type":"application/json"}, body:JSON.stringify(body)};
+  const r = await fetch(url, opt);
+  if (r.status === 401) { location.replace("/admin/login"); throw new Error("Signed out"); }
+  const j = await r.json().catch(() => ({ok:false, error:`HTTP ${r.status}`}));
+  if (!j.ok && j.error) throw new Error(j.error);
+  return j;
+};
+function toast(msg, err=false){
+  const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.textContent = msg;
+  $("#toasts").appendChild(t);
+  setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 300); }, err ? 5200 : 2600);
+}
+function modal({title, text, input, okLabel=TEXT.done, danger=false}){
+  return new Promise(res => {
+    const box = $("#modalBox");
+    box.innerHTML = `<h4>${esc(title)}</h4>${text ? `<p>${esc(text)}</p>` : ""}${input !== undefined ? `<input class="mi" id="mIn" value="${esc(input)}">` : ""}
+      <div class="mf"><button class="btn" id="mNo">Cancel</button><button class="btn ${danger ? "danger" : "primary"}" id="mOk">${esc(okLabel)}</button></div>`;
+    $("#modal").classList.add("on");
+    const close = v => { $("#modal").classList.remove("on"); res(v); };
+    $("#mNo").onclick = () => close(null);
+    $("#mOk").onclick = () => close(input !== undefined ? $("#mIn").value : true);
+    if (input !== undefined) { const i = $("#mIn"); i.focus(); i.select(); i.onkeydown = e => { if (e.key === "Enter") close(i.value); if (e.key === "Escape") close(null); }; }
+  });
+}
+
+/* ---------------- state ---------------- */
+const S = {me:null, acct:sessionStorage.getItem("gmAcct") || "", accounts:[], cat:null, st:null, page:"overview", sel:new Set(), focus:null,
+  heroes:{q:"", own:"all", rar:new Set(), cls:new Set(), sort:"rarity", showNA:false},
+  equip:{q:"", own:"all", rar:new Set(), sort:"rarity"},
+  items:{q:"", cat:"Currency", shown:150},
+  packs:{q:"", kind:"product"}};
+
+async function refresh(){
+  try { S.st = await api("/admin/api/gm/state"); setOnline(true); }
+  catch(e){ setOnline(false); return; }
+  const p = S.st.player;
+  $("#cDvs").textContent = fmt(p.dvs); $("#cDol").textContent = fmt(p.doller); $("#cSta").textContent = fmt(p.stamina);
+  $("#profName").textContent = S.st.profile;
+  const acc = S.acct ? S.accounts.find(a => a.uuid === S.acct) : null;
+  $("#whoName").textContent = !isAdmin() ? `${S.st.player.name || "—"} (you)` : acc ? `${S.st.player.name || "—"} · ${acc.email}` : `${S.st.player.name || "—"} (host)`;
+  $("#profSub").textContent = `${p.name || "—"} · Lv ${p.level} · ${S.st.counts.units} heroes`;
+}
+function setOnline(on){ $("#srvDot").className = "dot" + (on ? "" : " off"); $("#srvText").textContent = on ? TEXT.online : TEXT.offline; }
+
+/* ---------------- nav ---------------- */
+let PAGES = ["overview","heroes","equipment","items","packs","account","profiles","players","traffic"];
+const isAdmin = () => !S.me || S.me.role === "admin";
+function buildNav(){
+  const n = $("#nav"); n.innerHTML = "";
+  PAGES.forEach((p, i) => {
+    if (p === "account" || p === "players") { const s = document.createElement("div"); s.className = "sep"; n.appendChild(s); }
+    const b = document.createElement("button"); b.dataset.p = p;
+    b.innerHTML = `<span>${TEXT.nav[p]}</span><span class="nk">${i+1}</span>`;
+    b.onclick = () => go(p); n.appendChild(b);
+  });
+}
+function go(p){
+  S.page = p; S.sel.clear(); closeDrawer(); updateSelbar();
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  $("#pageTitle").textContent = TEXT.nav[p];
+  $("#view").scrollTop = 0;
+  render();
+  history.replaceState(null, "", "#" + p);
+}
+function render(){ ({overview:renderOverview, heroes:renderHeroes, equipment:renderEquip, items:renderItems, packs:renderPacks, account:renderAccount, profiles:renderProfiles, players:renderPlayers, traffic:renderTraffic})[S.page](); }
+
+const searchBox = (val, id) => `<div class="search"><svg width="13" height="13" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5.5" stroke="#fff" fill="none" stroke-width="1.6"/><path d="M11 11l4 4" stroke="#fff" stroke-width="1.6"/></svg><input id="${id}" placeholder="${esc(TEXT.search)}" value="${esc(val)}"></div>`;
+const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([v,l]) => `<button data-v="${v}" class="${v===cur?"on":""}">${esc(l)}</button>`).join("")}</div>`;
+const stars = r => `<span class="r${r}">★${r}</span>`;
+function bindSeg(id, fn){ $("#"+id).onclick = e => { const b = e.target.closest("button"); if (b) fn(b.dataset.v); }; }
+function bindChips(el, set, fn){ el.onclick = e => { const b = e.target.closest(".chip"); if (!b) return; const v = b.dataset.v; set.has(v) ? set.delete(v) : set.add(v); fn(); }; }
+const matches = (q, ...fields) => !q || fields.some(f => String(f ?? "").toLowerCase().includes(q));
+
+/* ---------------- overview ---------------- */
+function renderOverview(){
+  const c = S.st.counts, cat = S.cat;
+  const ownedPct = Math.round(100 * c.units / Math.max(1, cat.units.filter(u => u.available).length));
+  $("#view").innerHTML = `<div class="page"><div class="cols">
+    <div class="panel"><h3>${TEXT.counts}</h3><div class="stat">
+      <div><div class="v num">${c.units}</div><div class="label k">${TEXT.nav.heroes} · ${ownedPct}%</div></div>
+      <div><div class="v num">${c.equipments}</div><div class="label k">${TEXT.nav.equipment}</div></div>
+      <div><div class="v num">${c.items}</div><div class="label k">${TEXT.nav.items}</div></div>
+      <div><div class="v num">${c.quests}</div><div class="label k">Quests</div></div>
+      <div><div class="v num">${c.galleries}</div><div class="label k">Gallery</div></div>
+      <div><div class="v num">${c.stills}</div><div class="label k">Stills</div></div></div></div>
+    <div class="panel"><h3>${TEXT.bulk}</h3><div class="act-list">${TEXT.bulkItems.map(([a,t,d]) => `<div class="ai"><div class="grow"><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div><button class="btn sm" data-bulk="${a}">Run</button></div>`).join("")}</div></div>
+    <div class="panel"><h3>${TEXT.purchases}</h3>${S.st.purchases.length ? `<div class="act-list">${S.st.purchases.map(p => `<div class="ai"><div class="grow"><div class="t">${esc(p.name || "#"+p.id)}</div><div class="d num">${new Date(p.at*1000).toLocaleString()}</div></div><span class="label">${TEXT.free}</span></div>`).join("")}</div>` : `<div class="empty">—</div>`}</div>
+  </div></div>`;
+  bindBulk();
+}
+function bindBulk(){
+  document.querySelectorAll("[data-bulk]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { await api("/admin/api/gm/bulk", {action:b.dataset.bulk}); toast(TEXT.done); await refresh(); if (S.page === "overview") renderOverview(); }
+    catch(e){ toast(e.message, true); }
+    b.disabled = false;
+  });
+}
+
+/* ---------------- heroes ---------------- */
+function heroList(){
+  const h = S.heroes, q = h.q.trim().toLowerCase(), own = S.st.units;
+  let list = S.cat.units.filter(u => (h.showNA || u.available)
+    && (h.own === "all" || (h.own === "owned") === !!own[u.id])
+    && (!h.rar.size || h.rar.has(String(u.rarity)))
+    && (!h.cls.size || h.cls.has(u.class))
+    && matches(q, u.name, u.title, u.painter, u.id, u.class));
+  const by = {rarity:(a,b) => b.rarity-a.rarity || a.name.localeCompare(b.name), name:(a,b) => a.name.localeCompare(b.name), id:(a,b) => a.id-b.id,
+    owned:(a,b) => (!!own[b.id] - !!own[a.id]) || b.rarity-a.rarity || a.name.localeCompare(b.name)}[h.sort];
+  return list.sort(by);
+}
+function renderHeroes(){
+  const h = S.heroes;
+  const rarities = [...new Set(S.cat.units.map(u => u.rarity))].sort((a,b) => a-b);
+  $("#view").innerHTML = `<div class="page">
+    <div class="tools">${searchBox(h.q, "hq")}
+      ${seg("hown", [["all",TEXT.all],["owned",TEXT.owned],["missing",TEXT.notOwned]], h.own)}
+      ${seg("hsort", [["rarity",TEXT.sorts.rarity],["name",TEXT.sorts.name],["owned",TEXT.sorts.owned],["id",TEXT.sorts.id]], h.sort)}
+      <button class="btn sm" id="hselall">${TEXT.selectAll}</button><button class="btn sm" id="hselown">${TEXT.selectOwned}</button>
+      <button class="btn sm" id="hmass">${TEXT.massEdit}</button>
+      <span class="count" id="hcount"></span></div>
+    <div class="filters">
+      <div class="frow"><span class="label">${TEXT.rarity}</span><div class="chips" id="hrar">${rarities.map(r => `<button class="chip ${h.rar.has(String(r))?"on":""}" data-v="${r}">${stars(r)}</button>`).join("")}</div></div>
+      <div class="frow"><span class="label">${TEXT.cls}</span><div class="chips" id="hcls">${S.cat.classes.map(c => `<button class="chip ${h.cls.has(c)?"on":""}" data-v="${esc(c)}"><img src="/admin/icon/class/${S.cat.classes.indexOf(c)}" style="width:14px;height:14px;display:inline-block;vertical-align:-3px;margin-right:5px">${esc(c)}</button>`).join("")}</div></div>
+    </div>
+    <div class="grid" id="hgrid"></div></div>`;
+  const q = $("#hq"); q.oninput = () => { h.q = q.value; drawHeroes(); };
+  bindSeg("hown", v => { h.own = v; renderHeroes(); });
+  bindSeg("hsort", v => { h.sort = v; renderHeroes(); });
+  bindChips($("#hrar"), h.rar, renderHeroes); bindChips($("#hcls"), h.cls, renderHeroes);
+  $("#hselall").onclick = () => { heroList().forEach(u => { if (u.available) S.sel.add(u.id); }); drawHeroes(); updateSelbar(); };
+  $("#hselown").onclick = () => { heroList().forEach(u => { if (S.st.units[u.id]) S.sel.add(u.id); }); drawHeroes(); updateSelbar(); };
+  $("#hmass").onclick = () => massEdit([...S.sel].filter(i => S.st.units[i]).length ? [...S.sel] : heroList().map(u => u.id));
+  drawHeroes();
+}
+function drawHeroes(){
+  const list = heroList(), own = S.st.units;
+  $("#hcount").textContent = `${list.length} / ${S.cat.units.filter(u => u.available).length}`;
+  const g = $("#hgrid");
+  if (!list.length) { g.innerHTML = `<div class="empty">—</div>`; return; }
+  g.innerHTML = list.map(u => {
+    const o = own[u.id];
+    const lv = o ? `<span class="own">${TEXT.levelOf(o.level, o.level_max)} · R${o.promotion_num + 1} · +${o.limit_break_num}</span>` : `<span>${esc(u.class)}</span>`;
+    return `<div class="card ${S.sel.has(u.id)?"sel":""} ${u.available?"":"na"}" data-id="${u.id}" title="${u.available?"":esc(TEXT.noArt)}">
+      <div class="ic"><img loading="lazy" src="/admin/icon/unit/${u.id}" alt=""><div class="rb b${u.rarity}"></div></div>
+      <div class="meta"><div class="nm">${esc(u.name)}</div><div class="tt">${esc(u.title || u.class)}</div>
+      <div class="bt">${stars(u.rarity)}${lv}</div></div></div>`;
+  }).join("");
+  g.onclick = e => {
+    const c = e.target.closest(".card"); if (!c) return;
+    const id = +c.dataset.id;
+    if (e.shiftKey || e.ctrlKey || S.sel.size) { toggleSel(id, c); return; }
+    openHero(id);
+  };
+  g.oncontextmenu = e => { const c = e.target.closest(".card"); if (!c) return; e.preventDefault(); heroMenu(+c.dataset.id, e.clientX, e.clientY); };
+}
+function toggleSel(id, el){ S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); if (el) el.classList.toggle("sel", S.sel.has(id)); updateSelbar(); }
+
+function updateSelbar(){
+  const bar = $("#selbar"), n = S.sel.size;
+  if (!n || !["heroes","equipment"].includes(S.page)) { bar.classList.remove("on"); return; }
+  if (S.page === "heroes") {
+    const ownedSel = [...S.sel].filter(id => S.st.units[id]).length;
+    bar.innerHTML = `<span class="sc">${n}</span><span class="label">${TEXT.selected}</span><div class="grow"></div>
+      <button class="btn primary" data-a="grantMax">${TEXT.grantMax}</button><button class="btn" data-a="grantBase">${TEXT.grantBase}</button>
+      <button class="btn" data-a="mass" ${ownedSel?"":"disabled"}>${TEXT.massEdit}</button>
+      <button class="btn" data-a="maxSel" ${ownedSel?"":"disabled"}>${TEXT.maxSel}</button><button class="btn danger" data-a="remove" ${ownedSel?"":"disabled"}>${TEXT.remove}</button>
+      <button class="btn" data-a="clear">${TEXT.clear}</button>`;
+  } else {
+    bar.innerHTML = `<span class="sc">${n}</span><span class="label">${TEXT.selected}</span><div class="grow"></div>
+      <span class="label">${TEXT.copies}</span><input id="eqCount" type="number" min="1" max="20" value="1" style="width:64px">
+      <button class="btn primary" data-a="eqGrant">${TEXT.grantMax}</button><button class="btn danger" data-a="eqRemove">${TEXT.remove}</button><button class="btn" data-a="clear">${TEXT.clear}</button>`;
+  }
+  bar.classList.add("on");
+  bar.onclick = async e => {
+    const b = e.target.closest("button[data-a]"); if (!b) return;
+    const ids = [...S.sel], a = b.dataset.a;
+    try {
+      if (a === "clear") { S.sel.clear(); }
+      else if (a === "grantMax" || a === "grantBase") { const r = await api("/admin/api/gm/units/grant", {ids, maxed:a==="grantMax"}); toast(TEXT.granted(r.added.length) + (r.note ? " — " + r.note : "")); S.sel.clear(); }
+      else if (a === "mass") { massEdit(ids); return; }
+      else if (a === "maxSel") { await api("/admin/api/gm/units/edit", {ids:ids.filter(i => S.st.units[i]), fields:MAXF, increase_only:true}); toast(TEXT.applied); }
+      else if (a === "remove") { const owned = ids.filter(i => S.st.units[i]); if (!await modal({title:TEXT.remove, text:TEXT.confirmRemove(owned.length), okLabel:TEXT.remove, danger:true})) return; const r = await api("/admin/api/gm/units/remove", {ids:owned}); toast(TEXT.removed(r.removed)); S.sel.clear(); }
+      else if (a === "eqGrant") { const r = await api("/admin/api/gm/equipments/grant", {ids, count:+$("#eqCount").value||1, maxed:true}); toast(TEXT.granted(r.granted)); S.sel.clear(); }
+      else if (a === "eqRemove") { const r = await api("/admin/api/gm/equipments/remove", {master_ids:ids}); toast(TEXT.removed(r.removed)); S.sel.clear(); }
+    } catch(err){ toast(err.message, true); }
+    await refresh(); render(); updateSelbar();
+  };
+}
+
+/* hero drawer */
+function openHero(id){
+  const u = S.cat.units.find(x => x.id === id); if (!u) return;
+  const o = S.st.units[id];
+  S.focus = id;
+  const ranks = Array.from({length: u.max_promo + 1}, (_, i) => i);
+  const sk = o ? Math.max(...String(o.skill_levels || "1").split(",").map(Number)) : 1;
+  const ring = o ? o.like_status === 1 : false;
+  const bondMax = () => F.ring ? S.cat.limits.bonds_ring : S.cat.limits.like;
+  const lmFor = r => o ? (o.levelmax_by_rank[r] || o.level_max) : u.levelmax;
+  const F = o ? {promotion_num:o.promotion_num, level:o.level, limit_break_num:o.limit_break_num, skill_level:sk, like:o.like, bonds:o.bonds, ring, favorite:!!o.favorite} : {};
+  const d = $("#drawer");
+  d.innerHTML = `<div class="dh"><img src="/admin/icon/unit/${u.id}" alt=""><div style="min-width:0">
+      <div class="label">${stars(u.rarity)} · ${esc(u.class)}</div><div class="dt" style="margin-top:8px">${esc(u.name)}</div><div class="ds">${esc(u.title)}</div>
+      <div class="ds num" style="margin-top:8px">${o ? `<span class="own" style="color:var(--ok)">${TEXT.owned}</span> · ${TEXT.levelOf(o.level, o.level_max)}` : TEXT.notOwned}</div></div>
+      <button class="dx" id="dClose">✕</button></div>
+    <div class="db">
+      ${ranks.length > 1 ? `<div class="ranks">${ranks.map(r => `<img loading="lazy" src="/admin/icon/unit_r/${u.id}_${r+1}" title="Rank ${r+1}">`).join("")}</div>` : ""}
+      ${o ? `
+      <div class="field"><div class="fl"><span class="label">${TEXT.promo}</span><span class="fv" id="vP">${o.promotion_num + 1}</span></div>
+        <div class="steps" id="sP">${ranks.map(r => `<button data-v="${r}" class="${r===o.promotion_num?"on":""}">${r+1}</button>`).join("")}</div></div>
+      <div class="field"><div class="fl"><span class="label">${TEXT.level2}</span><span class="fv" id="vE">${TEXT.levelOf(o.level, o.level_max)}</span></div>
+        <input type="range" id="rE" min="1" max="${o.level_max}" value="${o.level}" style="width:100%"></div>
+      <div class="field"><div class="fl"><span class="label">${TEXT.prof}</span><span class="fv" id="vL">+${o.limit_break_num}</span></div>
+        <input type="range" id="rL" min="0" max="${S.cat.limits.proficiency}" value="${o.limit_break_num}" style="width:100%"></div>
+      <div class="field"><div class="fl"><span class="label">${TEXT.skill}</span><span class="fv" id="vS">${sk}</span></div>
+        <div class="steps" id="sS">${Array.from({length:(o && o.skill_caps ? Math.max(...o.skill_caps) : 7)}, (_, i) => i + 1).map(r => `<button data-v="${r}" class="${r===sk?"on":""}">${r}</button>`).join("")}</div></div>
+      <div class="field"><div class="fl"><span class="label">${TEXT.like}</span><span class="fv" id="vA">${F.like}</span></div>
+        <input type="range" id="rA" min="0" max="${S.cat.limits.like}" value="${F.like}" style="width:100%"></div>
+      <div class="field"><div class="fl"><span class="label">${TEXT.bond}</span><span class="fv" id="vB">${F.bonds}</span></div>
+        <input type="range" id="rB" min="0" max="${ring ? S.cat.limits.bonds_ring : S.cat.limits.like}" value="${F.bonds}" style="width:100%"></div>
+      <div class="toggle"><span>${TEXT.ring}</span><div class="sw ${ring?"on":""}" id="swR"></div></div>
+      <div class="toggle"><span>${TEXT.favorite}</span><div class="sw ${o.favorite?"on":""}" id="swF"></div></div>` : `<div class="empty" style="padding:24px 0">${u.available ? "" : esc(TEXT.noArt)}</div>`}
+      <div class="kv"><div>${TEXT.id}</div><div class="num">${u.id}</div><div>${TEXT.painter}</div><div>${esc(u.painter || "—")}</div>
+        <div>${TEXT.skills}</div><div>${esc(u.skills.join(", ") || "—")}</div><div>${TEXT.maxLevel}</div><div class="num">${o ? o.levelmax_by_rank.map((l,i) => `R${i+1}: ${l}`).join(" · ") : u.levelmax}</div></div>
+    </div>
+    <div class="df">${o ? `<button class="btn primary" id="dApply" style="flex:1">${TEXT.save}</button><button class="btn" id="dMax">${TEXT.maxSel}</button><button class="btn danger" id="dRemove">${TEXT.remove}</button>`
+      : `<button class="btn primary" id="dGrantMax" style="flex:1" ${u.available?"":"disabled"}>${TEXT.grantMax}</button><button class="btn" id="dGrant" ${u.available?"":"disabled"}>${TEXT.grantBase}</button>`}</div>`;
+  d.classList.add("on"); document.body.classList.add("drawer-on");
+  $("#dClose").onclick = closeDrawer;
+  const done = async () => { await refresh(); if (S.page === "heroes") drawHeroes(); openHero(id); };
+  if (o) {
+    const setLevelRange = () => { const lm = lmFor(F.promotion_num); const r = $("#rE"); r.max = lm; if (F.level > lm) F.level = lm; r.value = F.level; $("#vE").textContent = TEXT.levelOf(F.level, lm); };
+    $("#sP").onclick = e => { const b = e.target.closest("button"); if (!b) return; F.promotion_num = +b.dataset.v; $("#sP").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("#vP").textContent = F.promotion_num + 1; setLevelRange(); };
+    $("#sS").onclick = e => { const b = e.target.closest("button"); if (!b) return; F.skill_level = +b.dataset.v; $("#sS").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("#vS").textContent = F.skill_level; };
+    $("#rE").oninput = e => { F.level = +e.target.value; $("#vE").textContent = TEXT.levelOf(F.level, lmFor(F.promotion_num)); };
+    $("#rL").oninput = e => { F.limit_break_num = +e.target.value; $("#vL").textContent = "+" + F.limit_break_num; };
+    $("#rA").oninput = e => { F.like = +e.target.value; $("#vA").textContent = F.like; };
+    $("#rB").oninput = e => { F.bonds = +e.target.value; $("#vB").textContent = F.bonds; };
+    $("#swR").onclick = e => { e.target.classList.toggle("on"); F.ring = e.target.classList.contains("on"); const r = $("#rB"); r.max = bondMax(); if (F.bonds > r.max) { F.bonds = +r.max; r.value = F.bonds; $("#vB").textContent = F.bonds; } if (F.ring) { F.like = 100; $("#rA").value = 100; $("#vA").textContent = 100; } };
+    $("#swF").onclick = e => { e.target.classList.toggle("on"); F.favorite = e.target.classList.contains("on"); };
+    $("#dApply").onclick = async () => { try { await api("/admin/api/gm/units/edit", {ids:[id], fields:F}); toast(TEXT.applied); await done(); } catch(e){ toast(e.message, true); } };
+    $("#dMax").onclick = async () => { await api("/admin/api/gm/units/edit", {ids:[id], fields:MAXF, increase_only:true}); toast(TEXT.applied); await done(); };
+    $("#dRemove").onclick = async () => { await removeHeroes([id]); closeDrawer(); };
+  } else if (u.available) {
+    $("#dGrantMax").onclick = async () => { await api("/admin/api/gm/units/grant", {ids:[id], maxed:true}); toast(TEXT.granted(u.name)); await done(); };
+    $("#dGrant").onclick = async () => { await api("/admin/api/gm/units/grant", {ids:[id], maxed:false}); toast(TEXT.granted(u.name)); await done(); };
+  }
+}
+const MAXF = {promotion_num:"max", level:"max", limit_break_num:"max", skill_level:"max", like:"max", bonds:"max"};
+async function removeHeroes(ids){
+  const owned = ids.filter(i => S.st.units[i]);
+  if (!owned.length) return;
+  if (!await modal({title:TEXT.remove, text:TEXT.confirmRemove(owned.length), okLabel:TEXT.remove, danger:true})) return;
+  try { const r = await api("/admin/api/gm/units/remove", {ids:owned}); toast(TEXT.removed(r.removed)); owned.forEach(i => S.sel.delete(i)); }
+  catch(e){ toast(e.message, true); }
+  await refresh(); if (S.page === "heroes") drawHeroes(); updateSelbar();
+}
+async function quickEdit(ids, fields, inc=false){
+  try { const r = await api("/admin/api/gm/units/edit", {ids, fields, increase_only:inc}); toast(`${TEXT.applied} · ${r.changed}`); }
+  catch(e){ toast(e.message, true); }
+  await refresh(); if (S.page === "heroes") drawHeroes(); if (S.focus) openHero(S.focus);
+}
+function parseAsk(v, lo, hi){ if (v === null) return null; v = String(v).trim().toLowerCase(); if (v === "max") return "max"; const n = parseInt(v, 10); return isNaN(n) ? null : Math.max(lo, Math.min(hi, n)); }
+
+/* right-click menu */
+function heroMenu(id, x, y){
+  const u = S.cat.units.find(v => v.id === id), o = S.st.units[id];
+  const inSel = S.sel.has(id) && S.sel.size > 1;
+  const ids = inSel ? [...S.sel] : [id];
+  const ownedIds = ids.filter(i => S.st.units[i]);
+  const notOwned = ids.filter(i => !S.st.units[i] && S.cat.units.find(v => v.id === i && v.available));
+  const items = [];
+  items.push(`<div class="ch">${inSel ? esc(TEXT.ctxForSel(ids.length)) : esc(u.name)}</div>`);
+  if (!inSel) items.push(`<button data-c="open">${TEXT.ctxOpen}<kbd>Click</kbd></button>`);
+  items.push(`<button data-c="sel">${S.sel.has(id) ? TEXT.ctxDeselect : TEXT.ctxSelect}<kbd>Shift</kbd></button>`);
+  if (notOwned.length) items.push(`<hr><button data-c="gmax">${TEXT.grantMax}</button><button data-c="gbase">${TEXT.grantBase}</button>`);
+  if (ownedIds.length) {
+    items.push(`<hr><button data-c="max">${TEXT.ctxMax}</button><button data-c="level">${TEXT.ctxLevel}</button><button data-c="rank">${TEXT.ctxRank}</button>
+      <button data-c="like">${TEXT.ctxLike}</button><button data-c="bond">${TEXT.ctxBond}</button><button data-c="ring">${TEXT.ctxRing}</button><button data-c="mass">${TEXT.massEdit}</button>
+      <hr><button data-c="remove" class="danger">${TEXT.ctxRemove}</button>`);
+  }
+  const m = $("#ctx"); m.innerHTML = items.join("");
+  m.classList.add("on");
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.min(x, innerWidth - w - 8) + "px"; m.style.top = Math.min(y, innerHeight - h - 8) + "px";
+  m.onclick = async e => {
+    const b = e.target.closest("button[data-c]"); if (!b) return;
+    m.classList.remove("on");
+    const c = b.dataset.c;
+    const maxRank = Math.max(...ownedIds.map(i => S.st.units[i].max_promo + 1), 1);
+    const maxLv = Math.max(...ownedIds.map(i => Math.max(...S.st.units[i].levelmax_by_rank)), 1);
+    if (c === "open") openHero(id);
+    else if (c === "sel") { const el = document.querySelector(`.card[data-id="${id}"]`); toggleSel(id, el); }
+    else if (c === "gmax" || c === "gbase") { const r = await api("/admin/api/gm/units/grant", {ids:notOwned, maxed:c === "gmax"}); toast(TEXT.granted(r.added.length) + (r.note ? " — " + r.note : "")); await refresh(); drawHeroes(); }
+    else if (c === "max") quickEdit(ownedIds, MAXF, true);
+    else if (c === "level") { const v = parseAsk(await modal({title:TEXT.ctxLevel, text:TEXT.askLevel(maxLv), input: o ? String(o.level) : "max"}), 1, maxLv); if (v !== null) quickEdit(ownedIds, {level:v}); }
+    else if (c === "rank") { const v = parseAsk(await modal({title:TEXT.ctxRank, text:TEXT.askRank(maxRank), input: o ? String(o.promotion_num + 1) : "max"}), 1, maxRank); if (v !== null) quickEdit(ownedIds, {promotion_num: v === "max" ? "max" : v - 1}); }
+    else if (c === "like") { const v = parseAsk(await modal({title:TEXT.ctxLike, text:TEXT.askLike(S.cat.limits.like), input: o ? String(o.like) : "100"}), 0, S.cat.limits.like); if (v !== null) quickEdit(ownedIds, {like:v}); }
+    else if (c === "bond") { const v = parseAsk(await modal({title:TEXT.ctxBond, text:TEXT.askBond(S.cat.limits.bonds_ring), input: o ? String(o.bonds) : "100"}), 0, S.cat.limits.bonds_ring); if (v !== null) quickEdit(ownedIds, {bonds:v}); }
+    else if (c === "ring") quickEdit(ownedIds, {ring:true});
+    else if (c === "mass") massEdit(ids);
+    else if (c === "remove") removeHeroes(ownedIds);
+  };
+}
+document.addEventListener("click", e => { if (!e.target.closest("#ctx")) $("#ctx").classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#ctx").classList.remove("on"); });
+window.addEventListener("blur", () => $("#ctx").classList.remove("on"));
+document.addEventListener("scroll", () => $("#ctx").classList.remove("on"), true);
+
+/* mass edit */
+function massEdit(ids){
+  const owned = ids.filter(i => S.st.units[i]);
+  if (!owned.length) { toast(TEXT.massTitle(0), true); return; }
+  const row = (k, label, input) => `<input type="checkbox" data-on="${k}"><span class="lab">${label}</span>${input}`;
+  const box = $("#modalBox");
+  box.innerHTML = `<h4>${esc(TEXT.massTitle(owned.length))}</h4>
+    <div class="mform">
+      ${row("promotion_num", TEXT.promo, `<input type="text" data-f="promotion_num" placeholder="1–3 or max" value="max">`)}
+      ${row("level", TEXT.level2, `<input type="text" data-f="level" placeholder="1–80 or max" value="max">`)}
+      ${row("limit_break_num", TEXT.prof, `<input type="text" data-f="limit_break_num" placeholder="0–99 or max" value="max">`)}
+      ${row("skill_level", TEXT.skill, `<input type="text" data-f="skill_level" placeholder="1–7 or max" value="max">`)}
+      ${row("like", TEXT.like, `<input type="text" data-f="like" placeholder="0–100 or max" value="100">`)}
+      ${row("bonds", TEXT.bond, `<input type="text" data-f="bonds" placeholder="0–100 (200 with ring) or max" value="100">`)}
+      ${row("ring", TEXT.ring, `<select data-f="ring"><option value="1">Give</option><option value="0">Take back</option></select>`)}
+    </div>
+    <label class="toggle" style="margin-top:12px;cursor:pointer"><span>${TEXT.incOnly}</span><input type="checkbox" id="mInc" checked></label>
+    <div class="mnote">${esc(TEXT.massNote)}</div>
+    <div class="mf"><button class="btn" id="mNo">Cancel</button><button class="btn primary" id="mOk">${TEXT.save}</button></div>`;
+  $("#modal").classList.add("on");
+  box.querySelectorAll("[data-f]").forEach(i => i.addEventListener("input", () => { box.querySelector(`[data-on="${i.dataset.f}"]`).checked = true; }));
+  const close = () => $("#modal").classList.remove("on");
+  $("#mNo").onclick = close;
+  $("#mOk").onclick = async () => {
+    const fields = {};
+    box.querySelectorAll("[data-on]").forEach(cb => {
+      if (!cb.checked) return;
+      const k = cb.dataset.on, el = box.querySelector(`[data-f="${k}"]`);
+      if (k === "ring") { fields.ring = el.value === "1"; return; }
+      const v = String(el.value).trim().toLowerCase();
+      if (v === "max") fields[k] = "max";
+      else if (v !== "" && !isNaN(parseInt(v, 10))) fields[k] = k === "promotion_num" ? Math.max(0, parseInt(v, 10) - 1) : parseInt(v, 10);
+    });
+    if (!Object.keys(fields).length) { close(); return; }
+    close();
+    await quickEdit(owned, fields, $("#mInc") ? $("#mInc").checked : true);
+  };
+}
+function closeDrawer(){ $("#drawer").classList.remove("on"); document.body.classList.remove("drawer-on"); S.focus = null; }
+
+/* ---------------- equipment ---------------- */
+function renderEquip(){
+  const h = S.equip;
+  const rarities = [...new Set(S.cat.equipments.map(u => u.rarity))].sort((a,b) => a-b);
+  $("#view").innerHTML = `<div class="page">
+    <div class="tools">${searchBox(h.q, "eq")}
+      ${seg("eown", [["all",TEXT.all],["owned",TEXT.owned],["missing",TEXT.notOwned]], h.own)}
+      ${seg("esort", [["rarity",TEXT.sorts.rarity],["name",TEXT.sorts.name],["id",TEXT.sorts.id]], h.sort)}
+      <button class="btn sm" id="eselall">${TEXT.selectAll}</button><button class="btn sm" id="emax">${TEXT.maxSel} (${TEXT.all})</button>
+      <span class="count" id="ecount"></span></div>
+    <div class="filters"><div class="frow"><span class="label">${TEXT.rarity}</span><div class="chips" id="erar">${rarities.map(r => `<button class="chip ${h.rar.has(String(r))?"on":""}" data-v="${r}">${stars(r)}</button>`).join("")}</div></div></div>
+    <div class="grid" id="egrid"></div></div>`;
+  const q = $("#eq"); q.oninput = () => { h.q = q.value; drawEquip(); };
+  bindSeg("eown", v => { h.own = v; renderEquip(); }); bindSeg("esort", v => { h.sort = v; renderEquip(); });
+  bindChips($("#erar"), h.rar, renderEquip);
+  $("#eselall").onclick = () => { equipList().forEach(u => S.sel.add(u.id)); drawEquip(); updateSelbar(); };
+  $("#emax").onclick = async () => { await api("/admin/api/gm/equipments/max", {}); toast(TEXT.applied); await refresh(); };
+  drawEquip();
+}
+function equipList(){
+  const h = S.equip, q = h.q.trim().toLowerCase(), cnt = S.st.equipment_counts;
+  return S.cat.equipments.filter(e => (h.own === "all" || (h.own === "owned") === !!cnt[e.id]) && (!h.rar.size || h.rar.has(String(e.rarity))) && matches(q, e.name, e.id, e.classes.join(" "), e.skill))
+    .sort({rarity:(a,b) => b.rarity-a.rarity || a.name.localeCompare(b.name), name:(a,b) => a.name.localeCompare(b.name), id:(a,b) => a.id-b.id}[h.sort]);
+}
+function drawEquip(){
+  const list = equipList(), cnt = S.st.equipment_counts;
+  $("#ecount").textContent = `${list.length} / ${S.cat.equipments.length}`;
+  const g = $("#egrid");
+  g.innerHTML = list.map(e => `<div class="card ${S.sel.has(e.id)?"sel":""}" data-id="${e.id}" title="${esc(e.skill)}">
+    <div class="ic"><img loading="lazy" src="/admin/icon/weapon/${e.id}" alt="" style="object-fit:contain"><div class="rb b${e.rarity}"></div></div>
+    <div class="meta"><div class="nm">${esc(e.name)}</div><div class="tt">${esc(e.classes.join(" · "))}</div>
+    <div class="bt">${stars(e.rarity)}${cnt[e.id] ? `<span class="own">×${cnt[e.id]} ${TEXT.ownedCount}</span>` : `<span>Lv ${e.max_level}</span>`}</div></div></div>`).join("") || `<div class="empty">—</div>`;
+  g.onclick = e => { const c = e.target.closest(".card"); if (c) toggleSel(+c.dataset.id, c); };
+}
+
+/* ---------------- items ---------------- */
+function renderItems(){
+  const h = S.items, counts = {};
+  S.cat.items.forEach(i => counts[i.category] = (counts[i.category]||0) + 1);
+  $("#view").innerHTML = `<div class="page">
+    <div class="tools">${searchBox(h.q, "iq")}<button class="btn" id="icatall">${TEXT.categoryAll} ×99</button><span class="count" id="icount"></span></div>
+    <div class="split"><div class="cats" id="icats">${["", ...S.cat.item_categories].map(c => `<button data-v="${esc(c)}" class="${c===h.cat?"on":""}"><span>${esc(c || TEXT.all)}</span><span class="n">${c ? counts[c] : S.cat.items.length}</span></button>`).join("")}</div>
+    <div><div class="rows" id="irows"></div><div class="more" id="imore"></div></div></div></div>`;
+  const q = $("#iq"); q.oninput = () => { h.q = q.value; h.shown = 150; drawItems(); };
+  $("#icats").onclick = e => { const b = e.target.closest("button"); if (!b) return; h.cat = b.dataset.v; h.shown = 150; renderItems(); };
+  $("#icatall").disabled = !h.cat;
+  $("#icatall").onclick = async () => { const r = await api("/admin/api/gm/items/category", {category:h.cat, qty:99}); toast(TEXT.granted(r.granted)); await refresh(); drawItems(); };
+  drawItems();
+}
+function drawItems(){
+  const h = S.items, q = h.q.trim().toLowerCase(), inv = S.st.items;
+  const list = S.cat.items.filter(i => (!h.cat || i.category === h.cat) && matches(q, i.name, i.desc, i.id));
+  $("#icount").textContent = `${list.length}`;
+  const cur = id => id === 1 || id === 2 ? S.st.player.dvs : id === 3 ? S.st.player.doller : id === 5 ? S.st.player.stamina : (inv[id] || 0);
+  $("#irows").innerHTML = list.slice(0, h.shown).map(i => { const n = cur(i.id); return `<div class="row" data-id="${i.id}">
+    <img loading="lazy" src="/admin/icon/item/${i.id}" alt=""><div><div class="nm">${esc(i.name)}</div><div class="sub">${stars(i.rarity)} · #${i.id}</div></div>
+    <div class="ds">${esc(i.desc)}</div><div class="qty ${n?"":"zero"}">${fmt(n)}</div>
+    <div class="act"><button class="btn sm" data-q="1">+1</button><button class="btn sm" data-q="10">+10</button><button class="btn sm" data-q="100">+100</button><input type="number" min="0" placeholder="set" data-set="1"></div></div>`; }).join("") || `<div class="empty">—</div>`;
+  $("#imore").innerHTML = list.length > h.shown ? `<button class="btn" id="imoreb">Show ${Math.min(150, list.length - h.shown)} more</button>` : "";
+  if ($("#imoreb")) $("#imoreb").onclick = () => { h.shown += 150; drawItems(); };
+  $("#irows").onclick = async e => {
+    const b = e.target.closest("button[data-q]"); if (!b) return;
+    const id = +b.closest(".row").dataset.id, qty = +b.dataset.q;
+    try {
+      if ([1,2,3,5].includes(id)) { const key = id===3 ? "doller" : id===5 ? "stamina" : "dvs"; await api("/admin/api/gm/player", {[key]: (S.st.player[key]||0) + qty}); }
+      else await api("/admin/api/gm/items/grant", {grants:[{id, qty}]});
+      await refresh(); drawItems();
+    } catch(err){ toast(err.message, true); }
+  };
+  $("#irows").onkeydown = async e => {
+    const inp = e.target.closest("input[data-set]"); if (!inp || e.key !== "Enter" || inp.value === "") return;
+    const id = +inp.closest(".row").dataset.id, qty = +inp.value;
+    if ([1,2,3,5].includes(id)) { const key = id===3 ? "doller" : id===5 ? "stamina" : "dvs"; await api("/admin/api/gm/player", {[key]: qty}); }
+    else await api("/admin/api/gm/items/set", {id, qty});
+    toast(TEXT.applied); await refresh(); drawItems();
+  };
+}
+
+/* ---------------- packs ---------------- */
+function renderPacks(){
+  const h = S.packs, q = h.q.trim().toLowerCase();
+  const list = S.cat.packs.filter(p => p.kind === h.kind && matches(q, p.name, p.id, p.contents.map(c => c.name).join(" ")));
+  $("#view").innerHTML = `<div class="page"><div class="tools">${searchBox(h.q, "pq")}${seg("pkind", [["product","Real-money packs"],["shop","Stone shop"]], h.kind)}<span class="count">${list.length}</span></div>
+    <div class="packs">${list.map(p => `<div class="pack"><div class="pt">${esc(p.name)}</div>
+      <div class="pc">${p.contents.map(c => `<span><img loading="lazy" src="/admin/icon/item/${c.id}" alt="">${esc(c.name)} ×${fmt(c.amount)}</span>`).join("")}</div>
+      <div class="pf"><span class="pp">${p.currency === "JPY" ? "¥" + fmt(p.price) : fmt(p.price) + " stones"}</span><button class="btn sm primary" data-k="${p.kind}" data-id="${p.id}">${TEXT.claim}</button></div></div>`).join("")}</div></div>`;
+  const q2 = $("#pq"); q2.oninput = () => { h.q = q2.value; renderPacks(); q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); };
+  bindSeg("pkind", v => { h.kind = v; renderPacks(); });
+  $("#view").querySelector(".packs").onclick = async e => {
+    const b = e.target.closest("button[data-id]"); if (!b) return;
+    try { const r = await api("/admin/api/gm/packs/grant", {id:+b.dataset.id, kind:b.dataset.k}); toast(TEXT.granted(r.name || "")); await refresh(); } catch(err){ toast(err.message, true); }
+  };
+}
+
+/* ---------------- account ---------------- */
+function renderAccount(){
+  const p = S.st.player, sb = S.st.sandbox || {};
+  $("#view").innerHTML = `<div class="page"><div class="cols">
+    <div class="panel"><h3>${TEXT.nav.account}</h3><div class="form">
+      <span class="label">${TEXT.playerName}</span><input data-k="name" value="${esc(p.name)}">
+      <span class="label">${TEXT.heroName}</span><input data-k="hero_name" value="${esc(p.hero_name)}">
+      <span class="label">${TEXT.comment}</span><input data-k="players_comment" value="${esc(p.players_comment)}">
+      <span class="label">${TEXT.level} (1–${p.level_max || 120})</span><input data-k="level" type="number" min="1" max="${p.level_max || 120}" value="${p.level}">
+    </div><div class="actions" style="margin-top:16px"><button class="btn primary" id="accSave">${TEXT.save}</button></div></div>
+    <div class="panel"><h3>Currency</h3><div class="form">
+      <span class="label">${TEXT.stones}</span><input data-c="dvs" type="number" value="${p.dvs}">
+      <span class="label">${TEXT.paid}</span><input data-c="dvs_payment" type="number" value="${p.dvs_payment}">
+      <span class="label">${TEXT.draco}</span><input data-c="doller" type="number" value="${p.doller}">
+      <span class="label">${TEXT.stamina}</span><input data-c="stamina" type="number" value="${p.stamina}">
+    </div><div class="actions" style="margin-top:16px"><button class="btn primary" id="curSave">${TEXT.save}</button>
+      <button class="btn" data-preset="max">Max all</button></div></div>
+    ${!isAdmin() ? "" : `<div class="panel"><h3>${TEXT.sandbox}</h3>
+      <div class="toggle"><span>${TEXT.freeStamina}</span><div class="sw ${sb.free_stamina!==false?"on":""}" data-sb="free_stamina"></div></div>
+      <div class="toggle"><span>${TEXT.freeGacha}</span><div class="sw ${sb.free_gacha?"on":""}" data-sb="free_gacha"></div></div>
+      <div class="toggle"><span>${TEXT.ssr}</span><div class="num" style="display:flex;align-items:center;gap:10px"><input type="range" min="0" max="1" step="0.05" value="${sb.ssr_rate_boost ?? .25}" id="ssr" style="width:140px"><span id="ssrv">${Math.round((sb.ssr_rate_boost ?? .25)*100)}%</span></div></div>
+    </div>`}
+    ${S.me && S.me.session ? `<div class="panel"><h3>Your login</h3><div class="form">
+      <span class="label">Current password</span><input id="pwCur" type="password" autocomplete="current-password">
+      <span class="label">New password</span><input id="pwNew" type="password" autocomplete="new-password">
+    </div><div class="actions" style="margin-top:16px"><button class="btn" id="pwSave">Change password</button></div>
+    <p class="hint">Signed in as ${esc(S.me.email)}. This is also your in-game login.</p></div>` : ""}
+    </div></div>`;
+  if ($("#pwSave")) $("#pwSave").onclick = async () => { try { await api("/admin/api/auth/password", {current:$("#pwCur").value, new:$("#pwNew").value}); toast("Password changed"); $("#pwCur").value = $("#pwNew").value = ""; } catch(e){ toast(e.message, true); } };
+  $("#accSave").onclick = async () => { const body = {}; document.querySelectorAll("[data-k]").forEach(i => body[i.dataset.k] = i.value); await api("/admin/api/gm/player", body); toast(TEXT.applied); await refresh(); };
+  $("#curSave").onclick = async () => { const body = {}; document.querySelectorAll("[data-c]").forEach(i => body[i.dataset.c] = i.value); await api("/admin/api/gm/player", body); toast(TEXT.applied); await refresh(); };
+  $("[data-preset=max]").onclick = async () => { await api("/admin/api/gm/player", {dvs:999999999, dvs_payment:0, doller:999999999, stamina:9999}); toast(TEXT.applied); await refresh(); renderAccount(); };
+  document.querySelectorAll("[data-sb]").forEach(s => s.onclick = async () => { s.classList.toggle("on"); await api("/admin/api/gm/sandbox", {[s.dataset.sb]: s.classList.contains("on")}); await refresh(); });
+  if ($("#ssr")) {
+    $("#ssr").oninput = e => $("#ssrv").textContent = Math.round(e.target.value*100) + "%";
+    $("#ssr").onchange = async e => { await api("/admin/api/gm/sandbox", {ssr_rate_boost:+e.target.value}); toast(TEXT.applied); };
+  }
+}
+
+/* ---------------- profiles ---------------- */
+async function renderProfiles(){
+  const r = await api("/admin/api/gm/profiles");
+  $("#view").innerHTML = `<div class="page"><div class="tools"><button class="btn primary" id="pNew">${TEXT.newBlank}</button><button class="btn" id="pCopy">${TEXT.copyCurrent}</button><button class="btn" id="pBak">Backup now</button></div>
+    <div class="pcards">${r.profiles.map(p => `<div class="pcard ${p.active?"on":""}" data-n="${esc(p.name)}">${p.active ? `<span class="tag">${TEXT.active}</span>` : ""}
+      <div class="pn">${esc(p.name)}</div><div class="pm">${esc(p.player_name || "—")} · ${esc(p.hero_name || "—")} · Lv ${p.level}</div>
+      <div class="pg"><div><b>${p.units}</b>${TEXT.nav.heroes}</div><div><b>${p.equipments}</b>Equip</div><div><b>${p.items}</b>${TEXT.nav.items}</div><div><b>${p.quests}</b>Quests</div></div>
+      <div class="pm num">${new Date(p.updated*1000).toLocaleString()}</div>
+      <div class="actions" style="margin-top:12px">${p.active ? "" : `<button class="btn sm primary" data-a="switch">${TEXT.switchTo}</button>`}<button class="btn sm" data-a="rename">${TEXT.rename}</button>${p.active ? "" : `<button class="btn sm danger" data-a="delete">${TEXT.del}</button>`}</div></div>`).join("")}</div></div>`;
+  const create = async source => { const n = await modal({title: source === "blank" ? TEXT.newBlank : TEXT.copyCurrent, input:"", okLabel:"Create"}); if (!n) return; try { await api("/admin/api/gm/profiles/create", {name:n.trim(), source}); toast(TEXT.done); renderProfiles(); } catch(e){ toast(e.message, true); } };
+  $("#pNew").onclick = () => create("blank"); $("#pCopy").onclick = () => create("current");
+  $("#pBak").onclick = async () => { const r2 = await api("/admin/api/gm/profiles/backup", {}); toast(r2.path); };
+  $("#view").querySelector(".pcards").onclick = async e => {
+    const b = e.target.closest("button[data-a]"); if (!b) return;
+    const name = b.closest(".pcard").dataset.n, a = b.dataset.a;
+    try {
+      if (a === "switch") { if (!await modal({title:TEXT.switchTo, text:TEXT.confirmSwitch(name), okLabel:TEXT.switchTo})) return; await api("/admin/api/gm/profiles/switch", {name}); toast(TEXT.done); }
+      if (a === "rename") { const n = await modal({title:TEXT.rename, input:name, okLabel:TEXT.rename}); if (!n || n === name) return; await api("/admin/api/gm/profiles/rename", {name, new_name:n.trim()}); toast(TEXT.done); }
+      if (a === "delete") { if (!await modal({title:TEXT.del, text:TEXT.confirmDelete(name), okLabel:TEXT.del, danger:true})) return; await api("/admin/api/gm/profiles/delete", {name}); toast(TEXT.done); }
+    } catch(err){ toast(err.message, true); }
+    await refresh(); renderProfiles();
+  };
+}
+
+/* ---------------- players & online (admins) ---------------- */
+const ago = t => !t ? "never" : new Date(t*1000).toLocaleString();
+async function renderPlayers(){
+  const [acc, on] = await Promise.all([api("/admin/api/accounts"), api("/admin/api/online")]);
+  S.accounts = acc.accounts; fillAcctSel();
+  const o = on.online, port = on.port;
+  const hasHost = acc.accounts.some(a => a.host);
+  $("#view").innerHTML = `<div class="page"><div class="cols">
+    <div class="panel"><h3>Online play</h3>
+      <div class="toggle"><span>Friends can connect</span><div class="sw ${o.enabled?"on":""}" data-on="enabled"></div></div>
+      <div class="toggle"><span>Friends can create accounts (with the invite code)</span><div class="sw ${o.allow_registration?"on":""}" data-on="allow_registration"></div></div>
+      <div class="toggle"><span>Also create accounts from the in-game login (no invite needed)</span><div class="sw ${o.ingame_registration?"on":""}" data-on="ingame_registration"></div></div>
+      <div class="toggle"><span>Check each friend's secret game token (keep on)</span><div class="sw ${o.require_game_token?"on":""}" data-on="require_game_token"></div></div>
+      <span class="label" style="display:block;margin-top:12px">Invite code</span>
+      <div class="actions" style="align-items:center"><code id="invCode" style="font-size:16px;letter-spacing:1px">${esc(o.invite_code)}</code>
+        <button class="btn sm" id="invCopy">Copy</button><button class="btn sm" id="invNew">New code</button></div>
+      <p class="hint">Friends make their account at <b>http://${esc(o.public_address || "your-address:" + port)}/</b> with this code. A new code stops the old one working; existing accounts keep working.</p>
+      <span class="label" style="display:block;margin-top:12px">GitHub repo (owner/name) for the "host your own" link</span>
+      <div class="actions"><input id="ghRepo" style="flex:1" placeholder="owner/LocalAnaDos" value="${esc(o.github_repo || "")}"><button class="btn sm" id="ghSave">Save</button></div>
+      <div class="toggle"><span>Friends can use the GM panel on their own save</span><div class="sw ${o.friends_gm==="own"?"on":""}" data-on="friends_gm"></div></div>
+      ${on.restart_needed ? `<div class="warn">Restart the server for this to take effect: close it and run ${o.enabled ? "Host-Online.bat" : "Play-LocalAnaDos.bat"}.</div>` : ""}
+      <p class="hint">Turning this on makes the server listen on every network adapter of this PC (port ${port}). Friends' game traffic is plain HTTP, so prefer a private network such as Tailscale, ZeroTier or Radmin VPN over opening a router port.</p>
+    </div>
+    <div class="panel"><h3>Friend patcher</h3>
+      <span class="label">Address friends connect to</span>
+      <input id="pubAddr" style="width:100%;margin-top:8px" placeholder="host:port, e.g. 100.64.1.2:${port}" value="${esc(o.public_address)}">
+      <div class="addr">${on.addresses.map(a => `<button data-a="${esc(a)}:${port}">${esc(a)}:${port}</button>`).join("")}</div>
+      <div class="actions"><button class="btn primary" id="packDl">Download patcher</button><button class="btn" id="addrSave">Save address</button></div>
+      <p class="hint">Friends can also download this themselves from the server's web page after signing in. They unzip it and run LocalAnaDos.exe (or Join-LocalAnaDos.bat in the script version); it sets up a proxy on their PC and starts their own copy of the game pointed at this server. It contains no game files. 100.x addresses are Tailscale, 26.x Radmin, 192.168.x only work on the same network.</p>
+    </div></div>
+    <div class="tools" style="margin-top:16px"><span class="label">Accounts</span><div style="margin-left:auto;display:flex;gap:8px">
+      ${hasHost ? "" : `<button class="btn" id="mkHost">Create my admin login</button>`}
+      <button class="btn primary" id="mkAcc">Add account</button></div></div>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>Login</th><th>Name</th><th>Lv</th><th>Heroes</th><th>Last seen</th><th>From</th><th></th></tr></thead><tbody>
+    ${acc.accounts.length ? acc.accounts.map(a => `<tr data-e="${esc(a.email)}" data-u="${esc(a.uuid)}">
+      <td>${a.host ? `<span class="tag2 on">host</span>` : ""}${a.role==="admin" ? `<span class="tag2 admin">admin</span>` : ""}${a.banned ? `<span class="tag2 ban">disabled</span>` : ""}${esc(a.email)}</td>
+      <td>${esc(a.name || "—")}</td><td class="num">${a.level ?? "—"}</td><td class="num">${a.units ?? 0}</td>
+      <td class="num">${ago(a.last_login)}</td><td class="num">${esc(a.last_ip || "—")}</td>
+      <td><div class="acts"><button class="btn sm primary" data-x="edit">Edit save</button><button class="btn sm" data-x="pw">Password</button>
+        ${a.host ? "" : `<button class="btn sm" data-x="role">${a.role==="admin" ? "Make player" : "Make admin"}</button><button class="btn sm" data-x="ban">${a.banned ? "Enable" : "Disable"}</button><button class="btn sm danger" data-x="del">Delete</button>`}</div></td></tr>`).join("")
+      : `<tr><td colspan="7" class="empty">No accounts yet. Friends make one on this server's web page with the invite code.</td></tr>`}
+    </tbody></table></div></div>`;
+  document.querySelectorAll("[data-on]").forEach(sw => sw.onclick = async () => {
+    const k = sw.dataset.on, v = !sw.classList.contains("on");
+    try { await api("/admin/api/online", {[k]: k === "friends_gm" ? (v ? "own" : "none") : v}); toast(TEXT.applied); renderPlayers(); } catch(e){ toast(e.message, true); }
+  });
+  $("#invCopy").onclick = () => { navigator.clipboard.writeText($("#invCode").textContent); toast("Copied"); };
+  $("#invNew").onclick = async () => { try { await api("/admin/api/online", {new_invite:true}); toast("New invite code made"); renderPlayers(); } catch(e){ toast(e.message, true); } };
+  $("#ghSave").onclick = async () => { try { await api("/admin/api/online", {github_repo:$("#ghRepo").value.trim()}); toast(TEXT.applied); } catch(e){ toast(e.message, true); } };
+  document.querySelectorAll(".addr button").forEach(b => b.onclick = () => $("#pubAddr").value = b.dataset.a);
+  $("#addrSave").onclick = async () => { try { await api("/admin/api/online", {public_address:$("#pubAddr").value.trim()}); toast(TEXT.applied); } catch(e){ toast(e.message, true); } };
+  $("#packDl").onclick = async () => {
+    const a = $("#pubAddr").value.trim(); if (!a) { toast("Enter the address friends connect to first.", true); return; }
+    try { await api("/admin/api/online", {public_address:a}); } catch(e){ toast(e.message, true); return; }
+    location.href = "/admin/api/online/friend_pack?address=" + encodeURIComponent(a);
+  };
+  const newAcc = async host => {
+    const email = await modal({title: host ? "Your admin login" : "Add account", text: host ? "Email or user name for the host's admin account. It also works in-game." : "Email or user name the friend will log in with.", input:"", okLabel:"Next"}); if (!email) return;
+    const password = await modal({title:"Password", text:`Password for ${email}.`, input:"", okLabel:"Create"}); if (!password) return;
+    try {
+      await api("/admin/api/accounts/create", {email, password, host, role: host ? "admin" : "player"});
+      toast(TEXT.done); renderPlayers();
+    } catch(e){ toast(e.message, true); }
+  };
+  $("#mkAcc").onclick = () => newAcc(false);
+  if ($("#mkHost")) $("#mkHost").onclick = () => newAcc(true);
+  $("#view").querySelector("tbody").onclick = async e => {
+    const b = e.target.closest("button[data-x]"); if (!b) return;
+    const tr = b.closest("tr"), email = tr.dataset.e, uuid = tr.dataset.u, a = S.accounts.find(x => x.email === email), x = b.dataset.x;
+    try {
+      if (x === "edit") { setAcct(a.host ? "" : uuid); go("overview"); return; }
+      if (x === "pw") { const p = await modal({title:"New password", text:`New password for ${email}. They will be signed out of the GM panel.`, input:"", okLabel:"Set"}); if (!p) return; await api("/admin/api/accounts/password", {email, password:p}); }
+      if (x === "role") await api("/admin/api/accounts/update", {email, role: a.role === "admin" ? "player" : "admin"});
+      if (x === "ban") await api("/admin/api/accounts/update", {email, banned: !a.banned});
+      if (x === "del") { if (!await modal({title:"Delete account", text:`Delete ${email}? Their save moves to data/accounts/_deleted, so it can be recovered.`, okLabel:"Delete", danger:true})) return; await api("/admin/api/accounts/delete", {email}); if (S.acct === uuid) setAcct(""); }
+      toast(TEXT.done); renderPlayers();
+    } catch(err){ toast(err.message, true); }
+  };
+}
+function fillAcctSel(){
+  const sel = $("#acctSel");
+  if (!isAdmin()) { sel.classList.add("hidden"); return; }
+  const opts = [["", "Host (this PC)"]].concat(S.accounts.filter(a => !a.host).map(a => [a.uuid, `${a.email}${a.name ? " · " + a.name : ""}`]));
+  sel.innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}" ${v === S.acct ? "selected" : ""}>${esc(l)}</option>`).join("");
+  sel.classList.toggle("hidden", opts.length < 2);
+}
+async function setAcct(uuid){
+  S.acct = uuid; sessionStorage.setItem("gmAcct", uuid); fillAcctSel();
+  await refresh(); if (S.page !== "players") render();
+}
+
+/* ---------------- traffic ---------------- */
+async function renderTraffic(){
+  const r = await api("/admin/api/traffic");
+  $("#view").innerHTML = `<div class="page"><div class="tools"><span class="label">${TEXT.trafficTitle}</span><button class="btn sm" id="tRef" style="margin-left:auto">Refresh</button></div>
+    <div class="log">${(r.logs || []).map(l => `<div class="${String(l.method).startsWith("UNHANDLED") ? "u" : ""}">${esc(l.time || "")}  ${esc(l.method || "")}  ${esc(l.path || "")}${l.who ? "  [" + esc(l.who) + "]" : ""}</div>`).join("") || "—"}</div></div>`;
+  $("#tRef").onclick = renderTraffic;
+}
+
+/* ---------------- boot ---------------- */
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, select, textarea")) { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.key === "Escape") { if ($("#modal").classList.contains("on")) return; if ($("#drawer").classList.contains("on")) closeDrawer(); else { S.sel.clear(); updateSelbar(); render(); } }
+  if (e.key === "/") { const s = $("#view input"); if (s) { e.preventDefault(); s.focus(); } }
+  const n = +e.key; if (n >= 1 && n <= PAGES.length) go(PAGES[n-1]);
+});
+$("#profBtn").onclick = () => go("profiles");
+window.addEventListener("hashchange", () => { const p = location.hash.slice(1); if (PAGES.includes(p) && p !== S.page) go(p); });
+(async function boot(){
+  $("#profLabel").textContent = TEXT.profile; $("#kDvs").textContent = TEXT.cur.dvs; $("#kDol").textContent = TEXT.cur.doller; $("#kSta").textContent = TEXT.cur.stamina;
+  $("#foot2").textContent = TEXT.foot;
+  try { S.me = await api("/admin/api/auth/me"); } catch(e){ return; }
+  if (!isAdmin()) { PAGES = PAGES.filter(p => p !== "players" && p !== "traffic"); S.acct = ""; }
+  $("#foot3").innerHTML = S.me.session ? `${esc(S.me.email)} · <a href="/admin/logout">Sign out</a>` : (S.me.online.enabled ? `Host session · <a href="/admin/logout">Sign out</a>` : "");
+  buildNav();
+  $("#acctSel").onchange = e => setAcct(e.target.value);
+  if (isAdmin()) { try { S.accounts = (await api("/admin/api/accounts")).accounts; } catch(e){} if (S.acct && !S.accounts.some(a => a.uuid === S.acct)) { S.acct = ""; sessionStorage.removeItem("gmAcct"); } fillAcctSel(); }
+  await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2000))]);
+  try { S.cat = await api("/admin/api/gm/catalog"); } catch(e){ toast(e.message, true); }
+  await refresh();
+  const start = location.hash.slice(1);
+  go(PAGES.includes(start) ? start : "overview");
+  $("#app").classList.add("ready");
+  setInterval(async () => { await refresh(); }, 15000);
+})();
+</script>
+</body>
+</html>

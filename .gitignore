@@ -1,0 +1,32 @@
+# ---- private: never publish ----
+config.json
+data/save.json
+data/accounts/
+data/accounts.json*
+data/host_key.txt
+data/profiles/
+logs/
+backups/
+*.bak*
+*.corrupt-*
+*.smoke_bak
+*.online_test_bak
+CLAUDE_HANDOFF.md
+
+# ---- the game's own data / code (each host makes these from their own game, see tools/first_run.py) ----
+data/master/*
+!data/master/user_levels.json
+data/icons/
+data/localize/
+data/wiki/*
+!data/wiki/scout_tables.json
+!data/wiki/unit_map.json
+docs/
+tools/cpp2il/
+
+# ---- build output ----
+dist/
+build/
+__pycache__/
+*.pyc
+*.tmp

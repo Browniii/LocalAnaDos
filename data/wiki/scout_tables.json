@@ -1,0 +1,3949 @@
+{
+ "source": "https://anothereidos.wikioasis.org (Banners, 2022-2026 Banners, Eidoi Banners, Scouting Pool categories)",
+ "pools": {
+  "standard": [
+   1022,
+   1023,
+   1030,
+   1031,
+   1032,
+   3001,
+   3002,
+   3003,
+   3004,
+   3005,
+   3006,
+   3007,
+   3008,
+   3009,
+   3010,
+   3011,
+   3012,
+   3013,
+   4001,
+   4002,
+   4003,
+   4004,
+   4005,
+   4006,
+   4007,
+   4008,
+   4009,
+   4010,
+   4011,
+   4012,
+   4013,
+   4014,
+   4015,
+   5001,
+   5002,
+   5003,
+   5004,
+   5005,
+   5006,
+   5007,
+   5008,
+   5009,
+   5010,
+   5011,
+   5012,
+   5013,
+   5014,
+   5015,
+   5016,
+   5017,
+   5019,
+   5020,
+   5021,
+   5027,
+   5028,
+   5029,
+   5031,
+   5032,
+   5034,
+   5037,
+   5038,
+   5039,
+   5042,
+   5043,
+   5044,
+   5045,
+   5048,
+   5050,
+   5051,
+   5053,
+   5054,
+   5055,
+   5056,
+   5058,
+   5060,
+   5061,
+   5062,
+   5063,
+   5069,
+   5070,
+   5073,
+   5074,
+   5075,
+   5077,
+   5079,
+   5081,
+   5082,
+   5083,
+   5084,
+   5085,
+   5086,
+   5087,
+   5088,
+   5089,
+   5090,
+   5091,
+   5092,
+   5096,
+   5097,
+   5098,
+   5099,
+   5100,
+   5101,
+   5102,
+   5103,
+   5104,
+   5105,
+   5106,
+   5107,
+   5108,
+   5109,
+   5110,
+   5111,
+   5114,
+   5116,
+   5117,
+   5118,
+   5119,
+   5120,
+   5121,
+   6001,
+   6002,
+   6003,
+   6004,
+   6005,
+   6006,
+   6007,
+   6008,
+   6009,
+   6010,
+   6011,
+   6012,
+   6013,
+   6014,
+   6015,
+   6016,
+   6017,
+   6018,
+   6020,
+   6021,
+   6022,
+   6023,
+   6039,
+   6040,
+   6041,
+   6045,
+   6049,
+   6056,
+   6057,
+   6064,
+   6068,
+   6071,
+   6073,
+   6074,
+   6075,
+   6076,
+   6079,
+   6080,
+   6089,
+   6093,
+   6103,
+   6116,
+   6117,
+   6118,
+   6132,
+   6133,
+   6138,
+   6139,
+   6140,
+   6143,
+   6144
+  ],
+  "limited": [
+   5018,
+   5022,
+   5023,
+   5024,
+   5025,
+   5026,
+   5030,
+   5033,
+   5035,
+   5036,
+   5041,
+   5046,
+   5047,
+   5049,
+   5052,
+   5057,
+   5059,
+   5064,
+   5065,
+   5066,
+   5067,
+   5068,
+   5071,
+   5072,
+   5076,
+   5078,
+   5080,
+   5094,
+   5095,
+   5112,
+   5113,
+   5115,
+   5122,
+   6019,
+   6024,
+   6025,
+   6026,
+   6027,
+   6028,
+   6029,
+   6030,
+   6031,
+   6032,
+   6033,
+   6034,
+   6035,
+   6036,
+   6037,
+   6038,
+   6042,
+   6043,
+   6044,
+   6046,
+   6047,
+   6048,
+   6050,
+   6051,
+   6052,
+   6053,
+   6054,
+   6055,
+   6058,
+   6059,
+   6060,
+   6061,
+   6062,
+   6063,
+   6065,
+   6066,
+   6067,
+   6069,
+   6070,
+   6072,
+   6077,
+   6078,
+   6081,
+   6082,
+   6083,
+   6084,
+   6085,
+   6086,
+   6087,
+   6088,
+   6090,
+   6091,
+   6092,
+   6094,
+   6095,
+   6096,
+   6097,
+   6098,
+   6100,
+   6101,
+   6102,
+   6104,
+   6105,
+   6106,
+   6107,
+   6108,
+   6109,
+   6110,
+   6111,
+   6112,
+   6113,
+   6114,
+   6115,
+   6119,
+   6120,
+   6121,
+   6122,
+   6123,
+   6124,
+   6125,
+   6126,
+   6127,
+   6128,
+   6129,
+   6130,
+   6131,
+   6134,
+   6135,
+   6137,
+   6141,
+   6142,
+   6145,
+   6146,
+   6148
+  ],
+  "flyers": [
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "ether": [
+   1012,
+   1013,
+   1014,
+   1015,
+   1016,
+   1017,
+   1018,
+   1019,
+   1020,
+   1021,
+   1024,
+   1025,
+   1026,
+   1028,
+   1029,
+   1033,
+   1034,
+   1035,
+   1036,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026,
+   2027,
+   2028,
+   2029,
+   2030,
+   5093,
+   6099
+  ],
+  "story": [
+   1,
+   2,
+   7001,
+   7002
+  ],
+  "login": [
+   1027
+  ]
+ },
+ "banners": {
+  "26": {
+   "pickups": [
+    5028,
+    6034
+   ],
+   "name": "Train Me Hard This Year!",
+   "start": "12/31/2022",
+   "end": "02/13/2023",
+   "event": "Spies Vs Ninja"
+  },
+  "25": {
+   "pickups": [
+    6019,
+    6004,
+    6002,
+    5018
+   ],
+   "name": "Half-Anniversary Pick-Up",
+   "start": "12/23/2022",
+   "end": "01/20/2023",
+   "event": "Holey Night"
+  },
+  "24": {
+   "pickups": [
+    6032,
+    6033
+   ],
+   "name": "1st Anniversary! Hole-y White Knight & Black Knight",
+   "start": "",
+   "end": "",
+   "event": "Holey Night"
+  },
+  "23": {
+   "pickups": [
+    5027,
+    6031
+   ],
+   "name": "Merry Christmas! Recruiting Mates to Sleep with on this Hole-y Night!",
+   "start": "",
+   "end": "",
+   "event": "Holey Night"
+  },
+  "22": {
+   "pickups": [
+    6023,
+    5005,
+    5010,
+    4002
+   ],
+   "name": "Pre-Anniversary Pick Up! 2",
+   "start": "12/2/2022",
+   "end": "01/16/2023",
+   "event": "Holey Night"
+  },
+  "21": {
+   "pickups": [
+    6006,
+    5002,
+    5019,
+    4014
+   ],
+   "name": "Pre-Anniversary Pick Up! 1",
+   "start": "11/25/2022",
+   "end": "01/16/2023",
+   "event": "Holey Night"
+  },
+  "20": {
+   "pickups": [
+    5026,
+    6029,
+    6030
+   ],
+   "name": "VIPs Only! Undercover Darkroom Investigation!",
+   "start": "11/11/2022",
+   "end": "12/23/2022",
+   "event": "Bright Summer Fest Night"
+  },
+  "19": {
+   "pickups": [
+    5025,
+    6027,
+    6028
+   ],
+   "name": "Good Vibrations! Party 'Til  the Break of Dawn! Tonight!",
+   "start": "10/28/2022",
+   "end": "12/23/2022",
+   "event": "Bright Summer Fest Night"
+  },
+  "18": {
+   "pickups": [
+    5024,
+    6025,
+    6026
+   ],
+   "name": "Hot Memories This Summer! Master of the Beach!",
+   "start": "10/14/2022",
+   "end": "11/25/2022",
+   "event": "Bright Summer Fest"
+  },
+  "17": {
+   "pickups": [
+    6024,
+    5023,
+    5022
+   ],
+   "name": "Sexy G-Men Deployed! Protect the Peace of the Cruisin' Beach!",
+   "start": "9/30/2022",
+   "end": "11/25/2022",
+   "event": "Bright Summer Fest"
+  },
+  "16": {
+   "pickups": [
+    6022,
+    6023,
+    5004,
+    5005
+   ],
+   "name": "XXX 5 Seconds After Having Met!",
+   "start": "9/9/2022",
+   "end": "10/7/2022",
+   "event": "Chapter 3"
+  },
+  "15": {
+   "pickups": [
+    4014,
+    4008,
+    4003,
+    5021,
+    6003,
+    6021
+   ],
+   "name": "Investigate the Endless Mating Season!",
+   "start": "8/19/2022",
+   "end": "10/7/2022",
+   "event": "Chapter 3"
+  },
+  "14": {
+   "pickups": [
+    6007,
+    5020,
+    3004,
+    3006
+   ],
+   "name": "Pervert Monster Championship!!",
+   "start": "7/29/2022",
+   "end": "9/9/2022",
+   "event": "Erotic Wrestling"
+  },
+  "13": {
+   "pickups": [
+    6020,
+    5019,
+    5004
+   ],
+   "name": "No Way I'm Taking Part in Erotic Wrestling!!",
+   "start": "7/15/2022",
+   "end": "9/2/2022",
+   "event": "Erotic Wrestling"
+  },
+  "12": {
+   "pickups": [
+    6019,
+    6004,
+    6002,
+    5018
+   ],
+   "name": "Half Anniversary",
+   "start": "6/24/2022",
+   "end": "07/29/2022",
+   "event": "Chapter 2"
+  },
+  "11": {
+   "pickups": [
+    6018,
+    5017,
+    3003
+   ],
+   "name": "Save Thy Lover from Castle of Pandemonium",
+   "start": "6/10/2022",
+   "end": "07/23/2022",
+   "event": "Chapter 2"
+  },
+  "10": {
+   "pickups": [
+    6017,
+    5016,
+    3004
+   ],
+   "name": "Relief Request from the Emperor Himself",
+   "start": "5/20/2022",
+   "end": "07/08/2022",
+   "event": "Chapter 2"
+  },
+  "9": {
+   "pickups": [
+    6005,
+    6008,
+    6012,
+    5008,
+    4006,
+    4004,
+    4013
+   ],
+   "name": "Spring Comes to the Land of Snow! Azureterra",
+   "start": "4/29/2022",
+   "end": "6/3/2022",
+   "event": "Chapter 2"
+  },
+  "8": {
+   "pickups": [
+    5015,
+    6016,
+    6010,
+    5009
+   ],
+   "name": "Thugs Disturbing the Night Cannot Be Ignored! Day & Night in Pays Blanc 2",
+   "start": "4/15/2022",
+   "end": "5/27/2022",
+   "event": "Day And Night In Pays Blanc"
+  },
+  "7": {
+   "pickups": [
+    6015,
+    5014,
+    5001,
+    6009
+   ],
+   "name": "Thugs Disturbing the Night Cannot Be Ignored! Day & Night in Pays Blanc 1",
+   "start": "3/31/2022",
+   "end": "5/27/2022",
+   "event": "Day And Night In Pays Blanc"
+  },
+  "6": {
+   "pickups": [
+    6014,
+    5013,
+    4012,
+    3009,
+    5006
+   ],
+   "name": "What's up with the Federation? Save the Day with Magic! Chapter 1 \"The Black Emerald\"",
+   "start": "2/25/2022",
+   "end": "3/31/2022",
+   "event": "Chapter 1"
+  },
+  "5": {
+   "pickups": [
+    3010,
+    4010,
+    5012,
+    6012,
+    6013
+   ],
+   "name": "\"I'll be waiting for you at the cove, amigo!\" – \"¡Viva el presidente\"",
+   "start": "1/27/2022",
+   "end": "2/24/2022",
+   "event": "El Presidente"
+  },
+  "4": {
+   "pickups": [
+    6011,
+    5010,
+    4001,
+    3013
+   ],
+   "name": "A New Year for Yamato Honor",
+   "start": "1/01/2022",
+   "end": "1/31/2022",
+   "event": "Chapter 0"
+  },
+  "3": {
+   "pickups": [
+    6001,
+    5011,
+    4007,
+    4009
+   ],
+   "name": "A New Year for Yamato Virtue",
+   "start": "1/01/2022",
+   "end": "1/31/2022",
+   "event": "Chapter 0"
+  },
+  "2": {
+   "pickups": [
+    5001,
+    3007,
+    3011,
+    5002,
+    6009
+   ],
+   "name": "Release Celebration 2",
+   "start": "12/25/2021",
+   "end": "1/14/2022",
+   "event": "Chapter 0"
+  },
+  "1": {
+   "pickups": [
+    6004,
+    5007,
+    3002,
+    3012,
+    6002
+   ],
+   "name": "Release Celebration 1",
+   "start": "12/25/2021",
+   "end": "1/14/2022",
+   "event": ""
+  },
+  "59": {
+   "pickups": [
+    5050,
+    6064
+   ],
+   "name": "Scrappy New Year 2024! The Hot Spring Dragon God Loves First-timers!",
+   "start": "12/29/2023",
+   "end": "2/9/2024",
+   "event": "Hot Springs"
+  },
+  "58": {
+   "pickups": [
+    5049,
+    6063,
+    6062
+   ],
+   "name": "Thank You for 2 Years! Spend the Night Living Your Dreams!",
+   "start": "12/22/2023",
+   "end": "2/2/2024",
+   "event": "Casino City"
+  },
+  "57": {
+   "pickups": [
+    6061,
+    6060,
+    5048
+   ],
+   "name": "Mingle With The Big Boys Tonight in The Glitzy Plesure Dome!",
+   "start": "12/8/2023",
+   "end": "1/19/2024",
+   "event": "Casino City"
+  },
+  "56": {
+   "pickups": [
+    5047,
+    6059
+   ],
+   "name": "120% Employment Rate! Dream School to Dream Job!",
+   "start": "11/24/2023",
+   "end": "1/5/2024",
+   "event": "Arcane Bootcamp"
+  },
+  "55": {
+   "pickups": [
+    6058,
+    5046
+   ],
+   "name": "Adulthood 101: Private Personal Tutoring!",
+   "start": "11/10/2023",
+   "end": "12/22/2023",
+   "event": "Arcane Bootcamp"
+  },
+  "54": {
+   "pickups": [
+    6007,
+    5020,
+    3004,
+    3006
+   ],
+   "name": "Pervert Monster Championship!!",
+   "start": "10/27/2023",
+   "end": "12/8/2023",
+   "event": "Erotic Wrestling"
+  },
+  "53": {
+   "pickups": [
+    6020,
+    5019,
+    5004
+   ],
+   "name": "No Way I'm Taking Part in Erotic Wrestling!!",
+   "start": "10/27/2023",
+   "end": "12/8/2023",
+   "event": "Erotic Wrestling"
+  },
+  "52": {
+   "pickups": [
+    5044,
+    6057,
+    5043
+   ],
+   "name": "Paired Up to Square Up!",
+   "start": "10/27/2023",
+   "end": "12/8/2023",
+   "event": "Arcane Bootcamp"
+  },
+  "51": {
+   "pickups": [
+    6037,
+    6036
+   ],
+   "name": "Pays Blanc Is Getting Crazy!",
+   "start": "10/20/2023",
+   "end": "12/1/2023",
+   "event": "Day And Night In Pays Blanc"
+  },
+  "50": {
+   "pickups": [
+    6056,
+    5042,
+    6055
+   ],
+   "name": "Talking with Your Body!? A Foreign Twist on Communication!",
+   "start": "10/6/2023",
+   "end": "11/17/2023",
+   "event": "Baritachi Island"
+  },
+  "49": {
+   "pickups": [
+    5031,
+    5041,
+    6054
+   ],
+   "name": "I'll be the King Dom of Topdom!",
+   "start": "9/29/2023",
+   "end": "11/10/2023",
+   "event": "Baritachi Island"
+  },
+  "48": {
+   "pickups": [
+    5039,
+    6053
+   ],
+   "name": "Set Sail for the Demonic Island of Topdom!",
+   "start": "9/8/2023",
+   "end": "10/20/2023",
+   "event": "Baritachi Island"
+  },
+  "47": {
+   "pickups": [
+    5038,
+    6052
+   ],
+   "name": "Give Her Hand in Marriage!",
+   "start": "8/18/2023",
+   "end": "9/29/2023",
+   "event": "Chapter 5"
+  },
+  "46": {
+   "pickups": [
+    5026,
+    6029,
+    6030,
+    6047
+   ],
+   "name": "VIPs Only! Undercover Darkroom Investigation!",
+   "start": "7/21/2023",
+   "end": "9/1/2023",
+   "event": "Bright Summer Fest Night"
+  },
+  "45": {
+   "pickups": [
+    5025,
+    6027,
+    6028,
+    6047
+   ],
+   "name": "Good Vibrations! Party 'Til  the Break of Dawn! Tonight!",
+   "start": "7/21/2023",
+   "end": "9/1/2023",
+   "event": "Bright Summer Fest Night"
+  },
+  "44": {
+   "pickups": [
+    6050,
+    6051
+   ],
+   "name": "Clash of Demonic Egos! Devil vs Demon!",
+   "start": "7/21/2023",
+   "end": "9/1/2023",
+   "event": "Chapter 5"
+  },
+  "43": {
+   "pickups": [
+    6049,
+    5037
+   ],
+   "name": "All-You-Can-Beat!",
+   "start": "7/7/2023",
+   "end": "8/8/2023",
+   "event": "Chapter 5"
+  },
+  "42": {
+   "pickups": [
+    5036,
+    6048
+   ],
+   "name": "Celebrating 1.5 Years! See the wonders of life in a fantasy world!",
+   "start": "6/23/2023",
+   "end": "8/4/2023",
+   "event": "Bright Summer Fest"
+  },
+  "41": {
+   "pickups": [
+    5024,
+    6025,
+    6026,
+    6047
+   ],
+   "name": "Hot Memories This Summer! Master of the Beach!",
+   "start": "6/16/2023",
+   "end": "7/24/2023",
+   "event": "Bright Summer Fest"
+  },
+  "40": {
+   "pickups": [
+    6024,
+    5023,
+    5022,
+    6047
+   ],
+   "name": "Sexy G-Men Deployed! Protect the Peace of the Cruisin' Beach!",
+   "start": "6/16/2023",
+   "end": "7/24/2023",
+   "event": "Bright Summer Fest"
+  },
+  "39": {
+   "pickups": [
+    6045,
+    5035,
+    6046
+   ],
+   "name": "Come Get Your Megaton of Love!",
+   "start": "5/26/2023",
+   "end": "7/7/2023",
+   "event": "Wedding Boom"
+  },
+  "38": {
+   "pickups": [
+    5034,
+    6043,
+    6044
+   ],
+   "name": "Happiness Awaits! The Suitable Suitor Search!",
+   "start": "5/12/2023",
+   "end": "6/23/2023",
+   "event": "Wedding Boom"
+  },
+  "37": {
+   "pickups": [
+    6007,
+    5020,
+    3004,
+    3006
+   ],
+   "name": "Pervert Monster Championship!!",
+   "start": "4/28/2023",
+   "end": "6/9/2023",
+   "event": "Erotic Wrestling"
+  },
+  "36": {
+   "pickups": [
+    6020,
+    5019,
+    5004
+   ],
+   "name": "No Way I'm Taking Part in Erotic Wrestling!!",
+   "start": "4/28/2023",
+   "end": "6/9/2023",
+   "event": "Erotic Wrestling"
+  },
+  "35": {
+   "pickups": [
+    5033,
+    6042
+   ],
+   "name": "Tonight I Shall be Thy Knight!",
+   "start": "4/28/2023",
+   "end": "6/9/2023",
+   "event": "Chapter 4"
+  },
+  "34": {
+   "pickups": [
+    6041,
+    5032,
+    3005,
+    4011
+   ],
+   "name": "Beating Down an Old Flame!",
+   "start": "4/7/2023",
+   "end": "5/19/2023",
+   "event": "Chapter 4"
+  },
+  "33": {
+   "pickups": [
+    6040,
+    5031,
+    3001
+   ],
+   "name": "Stolen Love is A-OK!",
+   "start": "3/17/2023",
+   "end": "4/28/2023",
+   "event": "Chapter 4"
+  },
+  "32": {
+   "pickups": [
+    6039,
+    5030
+   ],
+   "name": "Handmade with Love and Choc-Full of Love Potion!",
+   "start": "3/3/2020",
+   "end": "4/14/2023",
+   "event": "Heartisan Cooking"
+  },
+  "31": {
+   "pickups": [
+    4015,
+    6038
+   ],
+   "name": "No Weapon Envy Here!",
+   "start": "",
+   "end": "",
+   "event": "Heartisan Cooking"
+  },
+  "30": {
+   "pickups": [
+    5015,
+    6016,
+    6010,
+    5009
+   ],
+   "name": "Day & Night in Pays Blanc 2",
+   "start": "2/3/2023",
+   "end": "3/17/2023",
+   "event": "Day And Night In Pays Blanc"
+  },
+  "29": {
+   "pickups": [
+    6015,
+    5014,
+    5001,
+    6009
+   ],
+   "name": "Day & Night in Pays Blanc 1",
+   "start": "2/3/2023",
+   "end": "3/17/2023",
+   "event": "Day And Night In Pays Blanc"
+  },
+  "28": {
+   "pickups": [
+    6037,
+    6036
+   ],
+   "name": "Pays Blanc Is Getting Crazy!",
+   "start": "2/3/2023",
+   "end": "3/17/2023",
+   "event": "Day And Night In Pays Blanc"
+  },
+  "27": {
+   "pickups": [
+    5029,
+    6035
+   ],
+   "name": "Yamato Boys Are Kinda Serious!",
+   "start": "1/20/2023",
+   "end": "3/3/2023",
+   "event": ""
+  },
+  "115": {
+   "pickups": [
+    6067,
+    6066
+   ],
+   "name": "From Onsen to Pleasure Den?! Non-Stop Ride to Pleasure Town!",
+   "start": "12/20/2024",
+   "end": "1/31/2025",
+   "event": "Hot Springs"
+  },
+  "114": {
+   "pickups": [
+    6065,
+    5051
+   ],
+   "name": "Petals Swept Away on the Breeze! Virginity Lost",
+   "start": "12/20/2024",
+   "end": "1/31/2025",
+   "event": "Hot Springs"
+  },
+  "113": {
+   "pickups": [
+    5050,
+    6064
+   ],
+   "name": "Scrappy New Year 2024! The Hot Spring Dragon God Loves First-timers!",
+   "start": "12/20/2024",
+   "end": "1/31/2025",
+   "event": "Hot Springs"
+  },
+  "112": {
+   "pickups": [
+    5077,
+    5076,
+    6092
+   ],
+   "name": "Home Wrecker Swoopin’ in on Christmas Eve! Even Santa Needs Some Lovin’!",
+   "start": "12/13/2024",
+   "end": "1/24/2025",
+   "event": "Winter Date"
+  },
+  "111": {
+   "pickups": [
+    5075,
+    5074,
+    6091
+   ],
+   "name": "We’ve Hit 3 Years! Time to Head Off on Explosive Wintry Dates!",
+   "start": "11/29/2024",
+   "end": "1/10/2025",
+   "event": "Winter Date"
+  },
+  "110": {
+   "pickups": [
+    5073,
+    6090
+   ],
+   "name": "The Headliners’ Foul, Underhanded Moves’ll Decide This Play-Off!",
+   "start": "11/15/2024",
+   "end": "12/27/2024",
+   "event": "Hero Time Ep. 2"
+  },
+  "109": {
+   "pickups": [
+    5049,
+    6063,
+    6062
+   ],
+   "name": "Thank You for 2 Years! Spend the Night Living Your Dreams!",
+   "start": "11/8/2024",
+   "end": "12/20/2024",
+   "event": "Casino City"
+  },
+  "108": {
+   "pickups": [
+    6061,
+    6060,
+    5048
+   ],
+   "name": "Mingle With The Big Boys Tonight in The Glitzy Plesure Dome!",
+   "start": "11/8/2024",
+   "end": "12/20/2024",
+   "event": "Casino City"
+  },
+  "107": {
+   "pickups": [
+    5072,
+    6089
+   ],
+   "name": "Your Bro’s Come Back as a Smashin’ Exec, BUT he’s “NOT GAY”!",
+   "start": "11/1/2024",
+   "end": "12/13/2024",
+   "event": "Hero Time Ep. 2"
+  },
+  "106": {
+   "pickups": [
+    5071,
+    6088
+   ],
+   "name": "If you like what you see, we ain’t stoppin’ ya!",
+   "start": "10/18/2024",
+   "end": "11/29/2024",
+   "event": "Hero Time Ep. 2"
+  },
+  "105": {
+   "pickups": [
+    6007,
+    5020,
+    3004,
+    3006
+   ],
+   "name": "Pervert Monster Championship!!",
+   "start": "10/11/2024",
+   "end": "11/22/2024",
+   "event": "Erotic Wrestling"
+  },
+  "104": {
+   "pickups": [
+    6020,
+    5019,
+    5004
+   ],
+   "name": "No Way I'm Taking Part in Erotic Wrestling!!",
+   "start": "10/11/2024",
+   "end": "11/22/2024",
+   "event": "Erotic Wrestling"
+  },
+  "103": {
+   "pickups": [
+    5070,
+    6087
+   ],
+   "name": "Seadog for the Win Debut! Bringin' Home ALL Those Fine Guys!",
+   "start": "10/4/2024",
+   "end": "11/15/2024",
+   "event": "Deep Sea Delivery"
+  },
+  "102": {
+   "pickups": [
+    5069,
+    6085,
+    6086
+   ],
+   "name": "What Better Place to Deepen Your Bond with Your Buddy than the Bottom of the Sea! Time for a Heart-Throbbing Lair Expedition!",
+   "start": "9/20/2024",
+   "end": "11/1/2024",
+   "event": "Deep Sea Delivery"
+  },
+  "101": {
+   "pickups": [
+    5067,
+    5068,
+    6084
+   ],
+   "name": "Off to the Last Unexplored Place in El Dorado with a Crew of Fine Men!",
+   "start": "9/6/2024",
+   "end": "10/18/2024",
+   "event": "Deep Sea Delivery"
+  },
+  "100": {
+   "pickups": [
+    5047,
+    6059
+   ],
+   "name": "120% Employment Rate! Dream School to Dream Job!",
+   "start": "9/6/2024",
+   "end": "10/18/2024",
+   "event": "Arcane Bootcamp"
+  },
+  "99": {
+   "pickups": [
+    6058,
+    5046
+   ],
+   "name": "Adulthood 101: Private Personal Tutoring!",
+   "start": "9/6/2024",
+   "end": "10/18/2024",
+   "event": "Arcane Bootcamp"
+  },
+  "98": {
+   "pickups": [
+    5044,
+    6057,
+    5043
+   ],
+   "name": "Paired Up to Square Up!",
+   "start": "9/6/2024",
+   "end": "10/18/2024",
+   "event": "Arcane Bootcamp"
+  },
+  "97": {
+   "pickups": [
+    5065,
+    5066,
+    6083
+   ],
+   "name": "Cruise on the Beach in Your Trunks & Enjoy the Summer!",
+   "start": "8/23/2024",
+   "end": "10/4/2024",
+   "event": "Pololympics"
+  },
+  "96": {
+   "pickups": [
+    6037,
+    6036
+   ],
+   "name": "Pays Blanc Is Getting Crazy!",
+   "start": "8/9/2024",
+   "end": "9/20/2024",
+   "event": "Day And Night In Pays Blanc"
+  },
+  "95": {
+   "pickups": [
+    5064,
+    6082,
+    6081
+   ],
+   "name": "Now Hosting Hard 'n' Fiery Sports! Aim to be That No.1 Best Male!",
+   "start": "",
+   "end": "",
+   "event": "Pololympics"
+  },
+  "94": {
+   "pickups": [
+    5062,
+    5063,
+    6080
+   ],
+   "name": "A Villain Appears! Neither Disgrace nor Brainwashing Flies!",
+   "start": "7/19/2024",
+   "end": "8/30/2024",
+   "event": "Hero Time"
+  },
+  "93": {
+   "pickups": [
+    6056,
+    5042,
+    6055
+   ],
+   "name": "Talking with Your Body!? A Foreign Twist on Communication!",
+   "start": "7/12/2024",
+   "end": "8/23/2024",
+   "event": "Topdom Island"
+  },
+  "92": {
+   "pickups": [
+    5031,
+    5041,
+    6054
+   ],
+   "name": "I’ll be the King Dom of Topdom!",
+   "start": "7/12/2024",
+   "end": "8/23/2024",
+   "event": "Topdom Island"
+  },
+  "91": {
+   "pickups": [
+    5039,
+    6053
+   ],
+   "name": "Set Sail for the Demonic Island of Topdom!",
+   "start": "7/12/2024",
+   "end": "8/23/2024",
+   "event": "Topdom Island"
+  },
+  "90": {
+   "pickups": [
+    5061,
+    6079
+   ],
+   "name": "Turn Pervs into Power! THE DAWN OF A VIRGIN HERO!",
+   "start": "7/5/2024",
+   "end": "8/16/2024",
+   "event": "Hero Time"
+  },
+  "89": {
+   "pickups": [
+    5036,
+    6048
+   ],
+   "name": "Celebrating 1.5 Years! See the wonders of life in a fantasy world!",
+   "start": "7/5/2024",
+   "end": "8/16/2024",
+   "event": "Hero Time"
+  },
+  "88": {
+   "pickups": [
+    6019,
+    6004,
+    6002,
+    5018
+   ],
+   "name": "Half Anniversary",
+   "start": "7/5/2024",
+   "end": "8/16/2024",
+   "event": "Hero Time"
+  },
+  "87": {
+   "pickups": [
+    6078,
+    6077
+   ],
+   "name": "Celebrating 2.5 Years! A Fantasy Celebration Brought to You!",
+   "start": "6/28/2024",
+   "end": "8/9/2024",
+   "event": "Chapter 6"
+  },
+  "86": {
+   "pickups": [
+    5026,
+    6029,
+    6030,
+    6047
+   ],
+   "name": "VIPs Only! Undercover Darkroom Investigation!",
+   "start": "6/21/2024",
+   "end": "8/2/2024",
+   "event": "Bright Summer Fest Night"
+  },
+  "85": {
+   "pickups": [
+    5025,
+    6027,
+    6028,
+    6047
+   ],
+   "name": "Good Vibrations! Party 'Til  the Break of Dawn! Tonight!",
+   "start": "6/21/2024",
+   "end": "8/2/2024",
+   "event": "Bright Summer Fest Night"
+  },
+  "84": {
+   "pickups": [
+    6076,
+    5060
+   ],
+   "name": "SUPER ALLOY SUPER BOMB ROD The Strongest Monster of a Toy is Born!",
+   "start": "6/14/2024",
+   "end": "7/26/2024",
+   "event": "Chapter 6"
+  },
+  "83": {
+   "pickups": [
+    5033,
+    6042
+   ],
+   "name": "Tonight I Shall be Thy Knight!",
+   "start": "6/7/2024",
+   "end": "7/19/2024",
+   "event": "Chapter 4"
+  },
+  "82": {
+   "pickups": [
+    5024,
+    6025,
+    6026,
+    6047
+   ],
+   "name": "Hot Memories This Summer! Master of the Beach!",
+   "start": "5/31/2024",
+   "end": "7/12/2024",
+   "event": "Bright Summer Fest"
+  },
+  "81": {
+   "pickups": [
+    6024,
+    5023,
+    5022,
+    6047
+   ],
+   "name": "Sexy G-Men Deployed! Protect the Peace of the Cruisin' Beach!",
+   "start": "5/31/2024",
+   "end": "7/12/2024",
+   "event": "Bright Summer Fest"
+  },
+  "80": {
+   "pickups": [
+    6075,
+    5059
+   ],
+   "name": "Create Your Boss at the Sweatiest, Oiliest Factory Ever!",
+   "start": "5/31/2024",
+   "end": "7/12/2024",
+   "event": "Chapter 6"
+  },
+  "79": {
+   "pickups": [
+    5038,
+    6052
+   ],
+   "name": "Give Her Hand in Marriage!",
+   "start": "5/24/2024",
+   "end": "7/5/2024",
+   "event": "Chapter 5"
+  },
+  "78": {
+   "pickups": [
+    6050,
+    6051
+   ],
+   "name": "Clash of Demonic Egos! Devil vs Demon!",
+   "start": "5/24/2024",
+   "end": "7/5/2024",
+   "event": "Chapter 5"
+  },
+  "77": {
+   "pickups": [
+    6049,
+    5037
+   ],
+   "name": "All-You-Can-Beat!",
+   "start": "5/24/2024",
+   "end": "7/5/2024",
+   "event": "Chapter 5"
+  },
+  "76": {
+   "pickups": [
+    6074,
+    5058
+   ],
+   "name": "Full Steam Ahead in the Crowded Metro! Norms Break Down in the SUPER “Open” Train Cars!",
+   "start": "5/17/2024",
+   "end": "6/28/2024",
+   "event": "Chapter 6"
+  },
+  "75": {
+   "pickups": [
+    6073,
+    5057
+   ],
+   "name": "Red Light Merchants, Move Out! Get Busy with Business Partners!",
+   "start": "4/26/2024",
+   "end": "6/7/2024",
+   "event": "Chapter 6"
+  },
+  "74": {
+   "pickups": [
+    6045,
+    5035,
+    6046
+   ],
+   "name": "Come Get Your Megaton of Love!",
+   "start": "4/19/2024",
+   "end": "5/31/2024",
+   "event": "Wedding Boom"
+  },
+  "73": {
+   "pickups": [
+    5034,
+    6043,
+    6044
+   ],
+   "name": "Happiness Awaits! The Suitable Suitor Search!",
+   "start": "4/19/2024",
+   "end": "5/31/2024",
+   "event": "Wedding Boom"
+  },
+  "72": {
+   "pickups": [
+    5055,
+    5056
+   ],
+   "name": "Champion of the Dream Derby! Stallion Studs!",
+   "start": "4/12/2024",
+   "end": "5/24/2024",
+   "event": "Invadreamers"
+  },
+  "71": {
+   "pickups": [
+    6003,
+    5054,
+    5016,
+    6072
+   ],
+   "name": "Warning! Hot and Sticky Nights Ahead! Sleep Soundly Tonight!",
+   "start": "4/5/2024",
+   "end": "5/10/2024",
+   "event": "Invadreamers"
+  },
+  "70": {
+   "pickups": [
+    6070,
+    6071
+   ],
+   "name": "Butting into Your Dreams!",
+   "start": "3/22/2024",
+   "end": "5/3/2024",
+   "event": "Invadreamers"
+  },
+  "69": {
+   "pickups": [
+    6039,
+    5030
+   ],
+   "name": "Handmade with Love and Choc-Full of Love Potion!",
+   "start": "3/1/2024",
+   "end": "4/12/2024",
+   "event": "Heartisan Cooking"
+  },
+  "68": {
+   "pickups": [
+    4015,
+    6038
+   ],
+   "name": "No Weapon Envy Here!",
+   "start": "3/1/2024",
+   "end": "4/12/2024",
+   "event": "Heartisan Cooking"
+  },
+  "67": {
+   "pickups": [
+    5053,
+    6069
+   ],
+   "name": "Sign Up Now to Find a Boyfriend! Rental Partner",
+   "start": "",
+   "end": "",
+   "event": "Adventurental"
+  },
+  "66": {
+   "pickups": [
+    6068,
+    5052
+   ],
+   "name": "Backshots on tap and up For Anything!",
+   "start": "2/16/2024",
+   "end": "3/29/2024",
+   "event": "Adventurental"
+  },
+  "65": {
+   "pickups": [
+    5029,
+    6035
+   ],
+   "name": "Yamato Boys Are Kinda Serious!",
+   "start": "2/2/2024",
+   "end": "3/15/2024",
+   "event": "Spies Vs Ninja"
+  },
+  "64": {
+   "pickups": [
+    5028,
+    6034
+   ],
+   "name": "Train Me Hard This Year!",
+   "start": "2/2/2024",
+   "end": "3/15/2024",
+   "event": "Spies Vs Ninja"
+  },
+  "63": {
+   "pickups": [
+    6067,
+    6066
+   ],
+   "name": "From Onsen to Pleasure Den?! Non-Stop Ride to Pleasure Town!",
+   "start": "2/2/2024",
+   "end": "3/15/2024",
+   "event": "Hot Springs"
+  },
+  "62": {
+   "pickups": [
+    6032,
+    6033
+   ],
+   "name": "1st Anniversary! Hole-y White Knight & Black Knight",
+   "start": "1/12/2024",
+   "end": "2/23/2024",
+   "event": "Holey Night"
+  },
+  "61": {
+   "pickups": [
+    5027,
+    6031
+   ],
+   "name": "Merry Christmas! Recruiting Mates to Sleep with on this Hole-y Night!",
+   "start": "1/12/2024",
+   "end": "2/23/2024",
+   "event": "Holey Night"
+  },
+  "60": {
+   "pickups": [
+    6065,
+    5051
+   ],
+   "name": "Petals Swept Away on the Breeze! Virginity Lost",
+   "start": "1/12/2024",
+   "end": "2/23/2024",
+   "event": ""
+  },
+  "179": {
+   "pickups": [
+    6120,
+    5104
+   ],
+   "name": "A Conqueror on the Hole-iest of Nights! Magical Beasts Fighting Head-On!",
+   "start": "12/26/2025",
+   "end": "2/6/2026",
+   "event": "Nether Diplomacy"
+  },
+  "178": {
+   "pickups": [
+    6119,
+    5103
+   ],
+   "name": "Is He Friend or Foe?! A Go-Getter, Pumped Santa Declares Himself a “Free Agent”!",
+   "start": "12/12/2025",
+   "end": "1/23/2026",
+   "event": "Nether Diplomacy"
+  },
+  "177": {
+   "pickups": [
+    5065,
+    5066,
+    6083
+   ],
+   "name": "Cruise on the Beach in Your Trunks & Enjoy the Summer!",
+   "start": "12/12/2025",
+   "end": "1/23/2026",
+   "event": "Pololympics"
+  },
+  "176": {
+   "pickups": [
+    5064,
+    6082,
+    6081
+   ],
+   "name": "Now Hosting Hard 'n' Fiery Sports! Aim to be That No.1 Best Male!",
+   "start": "12/12/2025",
+   "end": "1/23/2026",
+   "event": "Pololympics"
+  },
+  "175": {
+   "pickups": [
+    6118,
+    5102
+   ],
+   "name": "Santa’s Army Deployed! The Honeytrap Brigade & Their Sticky Diplomacy!",
+   "start": "11/28/2025",
+   "end": "1/9/2026",
+   "event": "Nether Diplomacy"
+  },
+  "174": {
+   "pickups": [
+    6106,
+    6107
+   ],
+   "name": "Invite from the Emperor to Make for a Smashingly Elegant Celebration to Commemorate 3.5 Years!",
+   "start": "11/28/2025",
+   "end": "1/9/2026",
+   "event": ""
+  },
+  "173": {
+   "pickups": [
+    5077,
+    5076,
+    6092
+   ],
+   "name": "Home Wrecker Swoopin’ in on Christmas Eve! Even Santa Needs Some Lovin’!",
+   "start": "11/28/2025",
+   "end": "1/9/2026",
+   "event": ""
+  },
+  "172": {
+   "pickups": [
+    5075,
+    5074,
+    6091
+   ],
+   "name": "We’ve Hit 3 Years! Time to Head Off on Explosive Wintry Dates!",
+   "start": "11/28/2025",
+   "end": "1/9/2026",
+   "event": ""
+  },
+  "171": {
+   "pickups": [
+    6078,
+    6077
+   ],
+   "name": "Celebrating 2.5 Years! A Fantasy Celebration Brought to You!",
+   "start": "11/28/2025",
+   "end": "1/9/2026",
+   "event": ""
+  },
+  "170": {
+   "pickups": [
+    6117,
+    5101
+   ],
+   "name": "Our Clinic Serves as Our Patients’ Wellness Partner to Help Them Achieve Greater Beauty & Manliness!",
+   "start": "11/14/2025",
+   "end": "12/26/2025",
+   "event": "Hero Time Ep. 3"
+  },
+  "169": {
+   "pickups": [
+    6116,
+    5100
+   ],
+   "name": "Tear Up That Runway! It’s Showtime with Zed’s Commando Brigade!",
+   "start": "11/7/2025",
+   "end": "12/19/2025",
+   "event": "Hero Time Ep. 3"
+  },
+  "168": {
+   "pickups": [
+    5062,
+    5063,
+    6080
+   ],
+   "name": "A Villain Appears! Neither Disgrace nor Brainwashing Flies!",
+   "start": "11/7/2025",
+   "end": "12/19/2025",
+   "event": "Hero Time"
+  },
+  "167": {
+   "pickups": [
+    5061,
+    6079
+   ],
+   "name": "Turn Pervs into Power! THE DAWN OF A VIRGIN HERO!",
+   "start": "11/7/2025",
+   "end": "12/19/2025",
+   "event": "Hero Time"
+  },
+  "166": {
+   "pickups": [
+    6115,
+    5099
+   ],
+   "name": "Genomic Alterations are so Taboo! Just a Few Tweaks and You’re a Star!",
+   "start": "10/24/2025",
+   "end": "12/5/2025",
+   "event": "Hero Time Ep. 3"
+  },
+  "165": {
+   "pickups": [
+    6114,
+    5098
+   ],
+   "name": "Hiya! The Essence of Kyokugenryu Jujitsu! An Instinct-Releasing Punch Away!",
+   "start": "10/10/2025",
+   "end": "11/21/2025",
+   "event": "Bachelor Island"
+  },
+  "164": {
+   "pickups": [
+    5055,
+    5056
+   ],
+   "name": "Champion of the Dream Derby! Stallion Studs!",
+   "start": "10/3/2025",
+   "end": "11/14/2025",
+   "event": "Invadreamers"
+  },
+  "163": {
+   "pickups": [
+    6003,
+    5054,
+    5016,
+    6072
+   ],
+   "name": "Warning! Hot and Sticky Nights Ahead! Sleep Soundly Tonight!",
+   "start": "10/3/2025",
+   "end": "11/14/2025",
+   "event": "Invadreamers"
+  },
+  "162": {
+   "pickups": [
+    6070,
+    6071
+   ],
+   "name": "Butting into Your Dreams!",
+   "start": "10/3/2025",
+   "end": "11/14/2025",
+   "event": "Invadreamers"
+  },
+  "161": {
+   "pickups": [
+    6112,
+    6113,
+    5097
+   ],
+   "name": "Break Out of Your Comfort Zone for a Hot, Steamy Night! Just Keep It on the Down-Low!",
+   "start": "9/26/2025",
+   "end": "11/7/2025",
+   "event": "Bachelor Island"
+  },
+  "160": {
+   "pickups": [
+    6111,
+    5095,
+    5096
+   ],
+   "name": "MAXIMIZE YOUR MATCHMAKING ON BACHELOR ISLAND!",
+   "start": "9/12/2025",
+   "end": "10/24/2025",
+   "event": "Bachelor Island"
+  },
+  "159": {
+   "pickups": [
+    5053,
+    6069
+   ],
+   "name": "Sign Up Now to Find a Boyfriend! Rental Partner",
+   "start": "9/5/2025",
+   "end": "10/17/2025",
+   "event": "Adventurental"
+  },
+  "158": {
+   "pickups": [
+    6068,
+    5052
+   ],
+   "name": "Backshots on tap and up For Anything!",
+   "start": "9/5/2025",
+   "end": "10/17/2025",
+   "event": "Adventurental"
+  },
+  "157": {
+   "pickups": [
+    6110,
+    5094
+   ],
+   "name": "Is This Some Erotic Game?! The Awakening of the Sacred Beast",
+   "start": "8/8/2025",
+   "end": "9/19/2025",
+   "event": "Chapter 7"
+  },
+  "156": {
+   "pickups": [
+    6067,
+    6066
+   ],
+   "name": "From Onsen to Pleasure Den?! Non-Stop Ride to Pleasure Town!",
+   "start": "8/1/2025",
+   "end": "9/12/2025",
+   "event": "Hot Springs"
+  },
+  "155": {
+   "pickups": [
+    6065,
+    5051
+   ],
+   "name": "Petals Swept Away on the Breeze! Virginity Lost",
+   "start": "8/1/2025",
+   "end": "9/12/2025",
+   "event": "Hot Springs"
+  },
+  "154": {
+   "pickups": [
+    5050,
+    6064
+   ],
+   "name": "Scrappy New Year 2024! The Hot Spring Dragon God Loves First-timers!",
+   "start": "8/1/2025",
+   "end": "9/12/2025",
+   "event": "Hot Springs"
+  },
+  "153": {
+   "pickups": [
+    6109,
+    5092
+   ],
+   "name": "Freeze Drying to the Extreme! When Frozen Hearts Are Set Ablaze!” will be available!",
+   "start": "7/25/2025",
+   "end": "9/5/2025",
+   "event": "Chapter 7"
+  },
+  "152": {
+   "pickups": [
+    6076,
+    5060
+   ],
+   "name": "SUPER ALLOY SUPER BOMB ROD The Strongest Monster of a Toy is Born!",
+   "start": "7/11/2025",
+   "end": "8/22/2025",
+   "event": "Chapter 6"
+  },
+  "151": {
+   "pickups": [
+    6075,
+    5059
+   ],
+   "name": "Create Your Boss at the Sweatiest, Oiliest Factory Ever!",
+   "start": "7/11/2025",
+   "end": "8/22/2025",
+   "event": "Chapter 6"
+  },
+  "150": {
+   "pickups": [
+    6074,
+    5058
+   ],
+   "name": "Full Steam Ahead in the Crowded Metro! Norms Break Down in the SUPER “Open” Train Cars!",
+   "start": "7/11/2025",
+   "end": "8/22/2025",
+   "event": "Chapter 6"
+  },
+  "149": {
+   "pickups": [
+    6073,
+    5057
+   ],
+   "name": "Red Light Merchants, Move Out! Get Busy with Business Partners!",
+   "start": "7/11/2025",
+   "end": "8/22/2025",
+   "event": "Chapter 6"
+  },
+  "148": {
+   "pickups": [
+    6108,
+    5091
+   ],
+   "name": "Genes Frozen in Time, An Ancient World Buried in Permafrost",
+   "start": "7/11/2025",
+   "end": "8/22/2025",
+   "event": "Chapter 7"
+  },
+  "147": {
+   "pickups": [
+    5049,
+    6063,
+    6062
+   ],
+   "name": "Thank You for 2 Years! Spend the Night Living Your Dreams!",
+   "start": "7/11/2025",
+   "end": "8/22/2025",
+   "event": "Casino City"
+  },
+  "146": {
+   "pickups": [
+    6061,
+    6060,
+    5048
+   ],
+   "name": "Mingle With The Big Boys Tonight in The Glitzy Plesure Dome!",
+   "start": "7/11/2025",
+   "end": "8/22/2025",
+   "event": "Casino City"
+  },
+  "145": {
+   "pickups": [
+    6106,
+    6107
+   ],
+   "name": "Invite from the Emperor to Make for a Smashingly Elegant Celebration to Commemorate 3.5 Years!",
+   "start": "6/20/2025",
+   "end": "8/1/2025",
+   "event": "Beauvine Farm"
+  },
+  "144": {
+   "pickups": [
+    6105,
+    5090
+   ],
+   "name": "All-You-Can-Drink Milk to Grow Nice and BIG!!!",
+   "start": "6/6/2025",
+   "end": "7/18/2025",
+   "event": "Beauvine Farm"
+  },
+  "143": {
+   "pickups": [
+    5047,
+    6059
+   ],
+   "name": "120% Employment Rate! Dream School to Dream Job!",
+   "start": "6/6/2025",
+   "end": "7/18/2025",
+   "event": "Arcane Bootcamp"
+  },
+  "142": {
+   "pickups": [
+    6058,
+    5046
+   ],
+   "name": "Adulthood 101: Private Personal Tutoring!",
+   "start": "6/6/2025",
+   "end": "7/18/2025",
+   "event": "Arcane Bootcamp"
+  },
+  "141": {
+   "pickups": [
+    5044,
+    6057,
+    5043
+   ],
+   "name": "Paired Up to Square Up!",
+   "start": "6/6/2025",
+   "end": "7/18/2025",
+   "event": "Arcane Bootcamp"
+  },
+  "140": {
+   "pickups": [
+    6104,
+    5089
+   ],
+   "name": "Country Soul You Won’t Find in the City, Nurtured by Sweat and Soil!",
+   "start": "5/23/2025",
+   "end": "7/4/2025",
+   "event": "Beauvine Farm"
+  },
+  "139": {
+   "pickups": [
+    6056,
+    5042,
+    6055
+   ],
+   "name": "Talking with Your Body!? A Foreign Twist on Communication!",
+   "start": "5/16/2025",
+   "end": "6/27/2025",
+   "event": "Topdom Island"
+  },
+  "138": {
+   "pickups": [
+    5031,
+    5041,
+    6054
+   ],
+   "name": "I’ll be the King Dom of Topdom!",
+   "start": "5/16/2025",
+   "end": "6/27/2025",
+   "event": "Topdom Island"
+  },
+  "137": {
+   "pickups": [
+    5039,
+    6053
+   ],
+   "name": "Set Sail for the Demonic Island of Topdom!",
+   "start": "5/16/2025",
+   "end": "6/27/2025",
+   "event": "Topdom Island"
+  },
+  "136": {
+   "pickups": [
+    6103,
+    5088
+   ],
+   "name": "Beware! It's a Milky Epidemic! Adventurers are Turning into Holstein Cattle!",
+   "start": "5/9/2025",
+   "end": "6/20/2025",
+   "event": "Beauvine Farm"
+  },
+  "135": {
+   "pickups": [
+    6102,
+    5087
+   ],
+   "name": "Forbidden Love Ablaze Behind Bars?! Expose the Ideal Man as a Traitorous Criminal Mind!",
+   "start": "4/18/2025",
+   "end": "5/30/2025",
+   "event": "The Jail Lair of Valhalla"
+  },
+  "134": {
+   "pickups": [
+    6045,
+    5035,
+    6046
+   ],
+   "name": "Come Get Your Megaton of Love!",
+   "start": "4/11/2025",
+   "end": "5/23/2025",
+   "event": "Wedding Boom"
+  },
+  "133": {
+   "pickups": [
+    5034,
+    6043,
+    6044
+   ],
+   "name": "Happiness Awaits! The Suitable Suitor Search!",
+   "start": "4/11/2025",
+   "end": "5/23/2025",
+   "event": "Wedding Boom"
+  },
+  "132": {
+   "pickups": [
+    6101,
+    6100
+   ],
+   "name": "Go Down Hard in Insanely Hardcore Play Behind Bars!",
+   "start": "4/4/2025",
+   "end": "5/16/2025",
+   "event": "The Jail Lair of Valhalla"
+  },
+  "131": {
+   "pickups": [
+    5085,
+    6098
+   ],
+   "name": "Lover of Crime? Corrections will-Really Set Your Ass and Heart Straight?!",
+   "start": "3/21/2025",
+   "end": "5/2/2025",
+   "event": "The Jail Lair of Valhalla"
+  },
+  "130": {
+   "pickups": [
+    6039,
+    5030
+   ],
+   "name": "Handmade with Love and Choc-Full of Love Potion!",
+   "start": "3/14/2025",
+   "end": "4/25/2025",
+   "event": "Heartisan Cooking"
+  },
+  "129": {
+   "pickups": [
+    4015,
+    6038
+   ],
+   "name": "No Weapon Envy Here!",
+   "start": "3/14/2025",
+   "end": "4/25/2025",
+   "event": "Heartisan Cooking"
+  },
+  "128": {
+   "pickups": [
+    5084,
+    5083,
+    6097
+   ],
+   "name": "Fond Over Mountain Demons as You Bathe with ’em Right Here! Momiji Sento is Now Open at Night!",
+   "start": "3/7/2025",
+   "end": "4/18/2025",
+   "event": "Kyokugenryu"
+  },
+  "127": {
+   "pickups": [
+    5082,
+    6096
+   ],
+   "name": "Evil Demons on the Assault! Emergency Subjugating Robots on Deployment! Match Off: Hard-Core Trainin’ VS Adult-Level Subjugation!",
+   "start": "2/21/2025",
+   "end": "4/4/2025",
+   "event": "Kyokugenryu"
+  },
+  "126": {
+   "pickups": [
+    5055,
+    5056
+   ],
+   "name": "Champion of the Dream Derby! Stallion Studs!",
+   "start": "2/21/2025",
+   "end": "4/4/2025",
+   "event": "Invadreamers"
+  },
+  "125": {
+   "pickups": [
+    6003,
+    5054,
+    5016,
+    6072
+   ],
+   "name": "Warning! Hot and Sticky Nights Ahead! Sleep Soundly Tonight!",
+   "start": "2/21/2025",
+   "end": "4/4/2025",
+   "event": "Invadreamers"
+  },
+  "124": {
+   "pickups": [
+    6070,
+    6071
+   ],
+   "name": "Butting into Your Dreams!",
+   "start": "2/21/2025",
+   "end": "4/4/2025",
+   "event": "Invadreamers"
+  },
+  "123": {
+   "pickups": [
+    5081,
+    6095
+   ],
+   "name": "Teaching the Innermost Secrets of Pinning'Em Down with Our Kyokugenryu Jujitsu!!",
+   "start": "2/7/2025",
+   "end": "3/21/2025",
+   "event": "Kyokugenryu"
+  },
+  "122": {
+   "pickups": [
+    5053,
+    6069
+   ],
+   "name": "Sign Up Now to Find a Boyfriend! Rental Partner",
+   "start": "1/24/2025",
+   "end": "3/7/2025",
+   "event": "Adventurental"
+  },
+  "121": {
+   "pickups": [
+    6068,
+    5052
+   ],
+   "name": "Backshots on tap and up For Anything!",
+   "start": "1/24/2025",
+   "end": "3/7/2025",
+   "event": "Adventurental"
+  },
+  "120": {
+   "pickups": [
+    5065,
+    5066,
+    6083
+   ],
+   "name": "Cruise on the Beach in Your Trunks & Enjoy the Summer!",
+   "start": "1/24/2025",
+   "end": "2/7/2025",
+   "event": ""
+  },
+  "119": {
+   "pickups": [
+    5064,
+    6082,
+    6081
+   ],
+   "name": "Now Hosting Hard 'n' Fiery Sports! Aim to be That No.1 Best Male!",
+   "start": "1/24/2025",
+   "end": "2/7/2025",
+   "event": ""
+  },
+  "118": {
+   "pickups": [
+    5067,
+    5068,
+    6084
+   ],
+   "name": "Off to the Last Unexplored Place in El Dorado with a Crew of Fine Men!",
+   "start": "1/24/2025",
+   "end": "2/7/2025",
+   "event": ""
+  },
+  "117": {
+   "pickups": [
+    5080,
+    6094,
+    5079
+   ],
+   "name": "Demons are hustlin’ and bustlin’! The Father of the Hour thrusts into the fray of unlicensed saunas… SOLO!",
+   "start": "1/17/2025",
+   "end": "2/28/2025",
+   "event": "The Demon's Partner"
+  },
+  "116": {
+   "pickups": [
+    5078,
+    6093
+   ],
+   "name": "Constant Close Contact in the Magical Den Sauna! Everything's Gotta Fall Into Place!",
+   "start": "1/1/2025",
+   "end": "2/7/2025",
+   "event": ""
+  },
+  "291": {
+   "pickups": [
+    95089
+   ],
+   "name": "Merry Christmas! Only You, An Adventurer, Can Give Your Overworked Santa a Break!",
+   "start": "12/18/2026",
+   "end": "1/29/2027",
+   "event": "Exponential Growth"
+  },
+  "290": {
+   "pickups": [
+    5122,
+    6148
+   ],
+   "name": "A Miracle from Santa Claus! Will Rated-R Toys Show Up by Your Pillow This Christmas Eve?!",
+   "start": "12/4/2026",
+   "end": "1/15/2027",
+   "event": "Exponential Growth"
+  },
+  "289": {
+   "pickups": [
+    5055,
+    5056
+   ],
+   "name": "Champion of the Dream Derby! Stallion Studs!",
+   "start": "12/4/2026",
+   "end": "1/15/2027",
+   "event": "Invadreamers"
+  },
+  "288": {
+   "pickups": [
+    6003,
+    5054,
+    5016,
+    6072
+   ],
+   "name": "Warning! Hot and Sticky Nights Ahead! Sleep Soundly Tonight!",
+   "start": "12/4/2026",
+   "end": "1/15/2027",
+   "event": "Invadreamers"
+  },
+  "287": {
+   "pickups": [
+    6070,
+    6071
+   ],
+   "name": "Butting into Your Dreams!",
+   "start": "12/4/2026",
+   "end": "1/15/2027",
+   "event": "Invadreamers"
+  },
+  "286": {
+   "pickups": [
+    6120,
+    5104
+   ],
+   "name": "A Conqueror on the Hole-iest of Nights! Magical Beasts Fighting Head-On!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "285": {
+   "pickups": [
+    6119,
+    5103
+   ],
+   "name": "Is He Friend or Foe?! A Go-Getter, Pumped Santa Declares Himself a “Free Agent”!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "284": {
+   "pickups": [
+    6118,
+    5102
+   ],
+   "name": "Santa’s Army Deployed! The Honeytrap Brigade & Their Sticky Diplomacy!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "283": {
+   "pickups": [
+    5077,
+    5076,
+    6092
+   ],
+   "name": "Home Wrecker Swoopin’ in on Christmas Eve! Even Santa Needs Some Lovin’!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "282": {
+   "pickups": [
+    5075,
+    5074,
+    6091
+   ],
+   "name": "We’ve Hit 3 Years! Time to Head Off on Explosive Wintry Dates!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "281": {
+   "pickups": [
+    5049,
+    6063,
+    6062
+   ],
+   "name": "Thank You for 2 Years! Spend the Night Living Your Dreams!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "280": {
+   "pickups": [
+    6061,
+    6060,
+    5048
+   ],
+   "name": "Mingle With The Big Boys Tonight in The Glitzy Plesure Dome!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "279": {
+   "pickups": [
+    6032,
+    6033
+   ],
+   "name": "1st Anniversary! Hole-y White Knight & Black Knight",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "278": {
+   "pickups": [
+    5027,
+    6031
+   ],
+   "name": "Merry Christmas! Recruiting Mates to Sleep with on this Hole-y Night!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "277": {
+   "pickups": [
+    6145,
+    6146
+   ],
+   "name": "Logistics Manager Starting Today at a Loose-as-Hell Warehouse! Help Me Out, Senpai!",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": "Exponential Growth"
+  },
+  "276": {
+   "pickups": [
+    6040,
+    6041,
+    6045,
+    5031,
+    5032,
+    5034,
+    5096,
+    5106,
+    5107,
+    5108
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nHeart & Power: The Land of Surtsey",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "275": {
+   "pickups": [
+    6007,
+    6017,
+    6018,
+    6020,
+    5016,
+    5017,
+    5019,
+    5020,
+    5054,
+    5055,
+    5056
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nDecadence & Glory: The Empire of Obsidonia",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "274": {
+   "pickups": [
+    6013,
+    6056,
+    6140,
+    5012,
+    5013,
+    5039,
+    5069,
+    5070,
+    5117
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nBeginning & The End: Dragon King Isle",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "273": {
+   "pickups": [
+    6001,
+    6011,
+    6064,
+    5010,
+    5011,
+    5029,
+    5050,
+    5051,
+    5081,
+    5082,
+    5083,
+    5084,
+    5098,
+    5109,
+    5110,
+    5111,
+    5112
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nHumanity & Justice: The Nation of Wa—Yamato",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "272": {
+   "pickups": [
+    6005,
+    6008,
+    6012,
+    6132,
+    5008,
+    5027,
+    5042,
+    5074,
+    5075,
+    5077,
+    5086,
+    5087,
+    5091,
+    5092,
+    5102,
+    5103,
+    5104
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nTrials & Drilling: The Fortress City-State of Azureterra",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "271": {
+   "pickups": [
+    6002,
+    6004,
+    6049,
+    6057,
+    6093,
+    5007,
+    5037,
+    5038,
+    5043,
+    5044,
+    5045,
+    5079
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nMagic & Transcendence: The Holy Republic of Amberdon",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "270": {
+   "pickups": [
+    6003,
+    6021,
+    6022,
+    6023,
+    5004,
+    5005,
+    5021,
+    5048,
+    5105,
+    5114
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nThe Wild & Its Overgrowth: The Tribal Lands of Verdancia",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "269": {
+   "pickups": [
+    6039,
+    6079,
+    6080,
+    6089,
+    6117,
+    6133,
+    5061,
+    5073,
+    5097,
+    5099,
+    5100,
+    5101,
+    5116
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nExcellence and Function: Sepian Trade Association II",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "268": {
+   "pickups": [
+    6006,
+    6073,
+    6074,
+    6075,
+    6076,
+    5003,
+    5028,
+    5058,
+    5060,
+    5062,
+    5063,
+    5085
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nExcellence and Function: Sepian Trade Association I",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "267": {
+   "pickups": [
+    6010,
+    6014,
+    6068,
+    6103,
+    5001,
+    5009,
+    5053,
+    5088,
+    5089,
+    5090
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nFreedom & Adventure: Pays Blanc II",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "266": {
+   "pickups": [
+    6009,
+    6015,
+    6016,
+    6143,
+    5002,
+    5006,
+    5014,
+    5015,
+    5120,
+    5121
+   ],
+   "name": "Apple, The Forbidden Fruit: El Dorado SUPER Pick-Up!\\nFreedom & Adventure: Pays Blanc I",
+   "start": "11/20/2026",
+   "end": "1/1/2027",
+   "event": ""
+  },
+  "265": {
+   "pickups": [
+    5047,
+    6059
+   ],
+   "name": "120% Employment Rate! Dream School to Dream Job!",
+   "start": "11/6/2026",
+   "end": "12/18/2026",
+   "event": "Arcane Bootcamp"
+  },
+  "264": {
+   "pickups": [
+    6058,
+    5046,
+    5045
+   ],
+   "name": "Adulthood 101: Private Personal Tutoring!",
+   "start": "11/6/2026",
+   "end": "12/18/2026",
+   "event": "Arcane Bootcamp"
+  },
+  "263": {
+   "pickups": [
+    5044,
+    6057,
+    5043
+   ],
+   "name": "Paired Up to Square Up!",
+   "start": "11/6/2026",
+   "end": "12/18/2026",
+   "event": "Arcane Bootcamp"
+  },
+  "262": {
+   "pickups": [
+    6143,
+    6144
+   ],
+   "name": "Radiating an Irresistible, Dazzling Charm, Revel in the Sex-Filled Splendor Had via the Path to Glory! Wish to Become a “Hero of Light” Yourself?! Then, Just Leave it to These Two!",
+   "start": "10/30/2026",
+   "end": "12/11/2026",
+   "event": "Chapter 8"
+  },
+  "261": {
+   "pickups": [
+    5121,
+    6142
+   ],
+   "name": "Golden Hole-y Knights Have Ascended! Is Your Soul Shining Just as Brightly?!",
+   "start": "10/9/2026",
+   "end": "11/20/2026",
+   "event": "Chapter 8"
+  },
+  "260": {
+   "pickups": [
+    6007,
+    5020,
+    3004,
+    3006
+   ],
+   "name": "Pervert Monster Championship!!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Erotic Wrestling"
+  },
+  "259": {
+   "pickups": [
+    6020,
+    5019,
+    5004
+   ],
+   "name": "No Way I'm Taking Part in Erotic Wrestling!!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Erotic Wrestling"
+  },
+  "258": {
+   "pickups": [
+    6110,
+    5094
+   ],
+   "name": "Is This Some Erotic Game?! The Awakening of the Sacred Beast",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 7"
+  },
+  "257": {
+   "pickups": [
+    6109,
+    5092
+   ],
+   "name": "Freeze Drying to the Extreme! When Frozen Hearts Are Set Ablaze!” will be available!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 7"
+  },
+  "256": {
+   "pickups": [
+    6108,
+    5091
+   ],
+   "name": "Genes Frozen in Time, An Ancient World Buried in Permafrost",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 7"
+  },
+  "255": {
+   "pickups": [
+    6076,
+    5060
+   ],
+   "name": "SUPER ALLOY SUPER BOMB ROD The Strongest Monster of a Toy is Born!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 6"
+  },
+  "254": {
+   "pickups": [
+    6075,
+    5059
+   ],
+   "name": "Create Your Boss at the Sweatiest, Oiliest Factory Ever!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 6"
+  },
+  "253": {
+   "pickups": [
+    6074,
+    5058
+   ],
+   "name": "Full Steam Ahead in the Crowded Metro! Norms Break Down in the SUPER “Open” Train Cars!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 6"
+  },
+  "252": {
+   "pickups": [
+    6073,
+    5057
+   ],
+   "name": "Red Light Merchants, Move Out! Get Busy with Business Partners!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 6"
+  },
+  "251": {
+   "pickups": [
+    5038,
+    6052
+   ],
+   "name": "Give Her Hand in Marriage!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 5"
+  },
+  "250": {
+   "pickups": [
+    6050,
+    6051
+   ],
+   "name": "Clash of Demonic Egos! Devil vs Demon!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 5"
+  },
+  "249": {
+   "pickups": [
+    6049,
+    5037
+   ],
+   "name": "All-You-Can-Beat!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 5"
+  },
+  "248": {
+   "pickups": [
+    5033,
+    6042
+   ],
+   "name": "Tonight I Shall be Thy Knight!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 4"
+  },
+  "247": {
+   "pickups": [
+    6041,
+    5032,
+    3005,
+    4011
+   ],
+   "name": "Beating Down an Old Flame!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 4"
+  },
+  "246": {
+   "pickups": [
+    6040,
+    5031,
+    3001
+   ],
+   "name": "Stolen Love is A-OK!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 4"
+  },
+  "245": {
+   "pickups": [
+    6022,
+    6023,
+    5004,
+    5005
+   ],
+   "name": "XXX 5 Seconds After Having Met!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 3"
+  },
+  "244": {
+   "pickups": [
+    4014,
+    4008,
+    4003,
+    5021,
+    6003,
+    6021
+   ],
+   "name": "Investigate the Endless Mating Season!",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 3"
+  },
+  "243": {
+   "pickups": [
+    6018,
+    5017,
+    3003
+   ],
+   "name": "Save Thy Lover from Castle of Pandemonium",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 2"
+  },
+  "242": {
+   "pickups": [
+    6017,
+    5016,
+    3004
+   ],
+   "name": "Relief Request from the Emperor Himself",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 2"
+  },
+  "241": {
+   "pickups": [
+    6014,
+    5013,
+    4012,
+    3009,
+    5006
+   ],
+   "name": "What's up with the Federation? Save the Day with Magic! Chapter 1 \"The Black Emerald\"",
+   "start": "10/2/2026",
+   "end": "11/13/2026",
+   "event": "Chapter 1"
+  },
+  "240": {
+   "pickups": [
+    5120,
+    6141
+   ],
+   "name": "Is This the Land of Unbridled Hedonism?! A Golden Land of Nobel Spirits & Bodies",
+   "start": "9/25/2026",
+   "end": "11/6/2026",
+   "event": "Chapter 8"
+  },
+  "239": {
+   "pickups": [
+    6037,
+    6036
+   ],
+   "name": "Pays Blanc Is Getting Crazy!",
+   "start": "9/11/2026",
+   "end": "10/23/2024",
+   "event": "Day And Night In Pays Blanc"
+  },
+  "238": {
+   "pickups": [
+    5119,
+    6139,
+    6140
+   ],
+   "name": "Man-2-Man Relationship Not Set in Stone? Just Date Already, It’s Fine!",
+   "start": "8/28/2026",
+   "end": "10/9/2026",
+   "event": "Dragon Fire"
+  },
+  "237": {
+   "pickups": [
+    6117,
+    5101
+   ],
+   "name": "Our Clinic Serves as Our Patients’ Wellness Partner to Help Them Achieve Greater Beauty & Manliness!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": "Hero Time Ep. 3"
+  },
+  "236": {
+   "pickups": [
+    6116,
+    5100
+   ],
+   "name": "Tear Up That Runway! It’s Showtime with Zed’s Commando Brigade!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": "Hero Time Ep. 3"
+  },
+  "235": {
+   "pickups": [
+    6115,
+    5099
+   ],
+   "name": "Genomic Alterations are so Taboo! Just a Few Tweaks and You’re a Star!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": "Hero Time Ep. 3"
+  },
+  "234": {
+   "pickups": [
+    6114,
+    5098
+   ],
+   "name": "Hiya! The Essence of Kyokugenryu Jujitsu! An Instinct-Releasing Punch Away!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "233": {
+   "pickups": [
+    6112,
+    6113,
+    5097
+   ],
+   "name": "Break Out of Your Comfort Zone for a Hot, Steamy Night! Just Keep It on the Down-Low!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "232": {
+   "pickups": [
+    6111,
+    5095,
+    5096
+   ],
+   "name": "MAXIMIZE YOUR MATCHMAKING ON BACHELOR ISLAND!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "231": {
+   "pickups": [
+    5070,
+    6087
+   ],
+   "name": "Seadog for the Win Debut! Bringin' Home ALL Those Fine Guys!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "230": {
+   "pickups": [
+    5069,
+    6085,
+    6086
+   ],
+   "name": "What Better Place to Deepen Your Bond with Your Buddy than the Bottom of the Sea! Time for a Heart-Throbbing Lair Expedition!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "229": {
+   "pickups": [
+    6084,
+    5068,
+    5067
+   ],
+   "name": "Off to the Last Unexplored Place in El Dorado with a Crew of Fine Men!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "228": {
+   "pickups": [
+    5065,
+    5066,
+    6083
+   ],
+   "name": "Cruise on the Beach in Your Trunks & Enjoy the Summer!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "227": {
+   "pickups": [
+    5064,
+    6082,
+    6081
+   ],
+   "name": "Now Hosting Hard 'n' Fiery Sports! Aim to be That No.1 Best Male!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "226": {
+   "pickups": [
+    6056,
+    5042,
+    6055
+   ],
+   "name": "Talking with Your Body!? A Foreign Twist on Communication!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "225": {
+   "pickups": [
+    5031,
+    5041,
+    6054
+   ],
+   "name": "I’ll be the King Dom of Topdom!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "224": {
+   "pickups": [
+    5039,
+    6053
+   ],
+   "name": "Set Sail for the Demonic Island of Topdom!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "223": {
+   "pickups": [
+    5026,
+    6029,
+    6030,
+    6047
+   ],
+   "name": "VIPs Only! Undercover Darkroom Investigation!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "222": {
+   "pickups": [
+    5025,
+    6027,
+    6028,
+    6047
+   ],
+   "name": "Good Vibrations! Party 'Til  the Break of Dawn! Tonight!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "221": {
+   "pickups": [
+    5024,
+    6025,
+    6026,
+    6047
+   ],
+   "name": "Hot Memories This Summer! Master of the Beach!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "220": {
+   "pickups": [
+    6024,
+    5023,
+    5022,
+    6047
+   ],
+   "name": "Sexy G-Men Deployed! Protect the Peace of the Cruisin' Beach!",
+   "start": "8/21/2026",
+   "end": "10/2/2026",
+   "event": ""
+  },
+  "219": {
+   "pickups": [
+    6138,
+    5118,
+    5117
+   ],
+   "name": "The Dragon-Eaters’ Nighttime Tent Raid! A Dire Situation for Adventurers Hopin' to Get Eaten Up Themselves!",
+   "start": "8/7/2026",
+   "end": "9/18/2026",
+   "event": "Dragon Fire"
+  },
+  "218": {
+   "pickups": [
+    6137,
+    5116
+   ],
+   "name": "A Caffeine-MAXED, Super-Hyped Summer! Embark on Grand Adventures Right From Your Hostel Bed!",
+   "start": "7/24/2026",
+   "end": "9/4/2026",
+   "event": "Dragon Fire"
+  },
+  "217": {
+   "pickups": [
+    5050,
+    5034,
+    5030,
+    6039
+   ],
+   "name": "Summer is the Time to Let Loose! Cruise Beyond the Limits in Vacation Mode! Super Pick-Up",
+   "start": "7/17/2026",
+   "end": "8/28/2026",
+   "event": "Super Pick-Up Banners"
+  },
+  "216": {
+   "pickups": [
+    6002,
+    5015,
+    5086,
+    5098
+   ],
+   "name": "Everyone's Unlocked an Achievement! Father's Day Secrets You Can't Tell the Family! Super Pick-Up",
+   "start": "7/3/2026",
+   "end": "8/14/2026",
+   "event": "Super Pick-Up Banners"
+  },
+  "215": {
+   "pickups": [
+    6134,
+    6135
+   ],
+   "name": "It’s Our 4.5-Year Anniversary! Maybe It’s Time for a Change of Job?! Get Excited for Brand-New Adventures & Encounters!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": "Order Breakers"
+  },
+  "214": {
+   "pickups": [
+    6106,
+    6107
+   ],
+   "name": "Invite from the Emperor to Make for a Smashingly Elegant Celebration to Commemorate 3.5 Years!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": ""
+  },
+  "213": {
+   "pickups": [
+    6078,
+    6077
+   ],
+   "name": "Celebrating 2.5 Years! A Fantasy Celebration Brought to You!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": ""
+  },
+  "212": {
+   "pickups": [
+    5036,
+    6048
+   ],
+   "name": "Celebrating 1.5 Years! See the wonders of life in a fantasy world!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": ""
+  },
+  "211": {
+   "pickups": [
+    6019,
+    6004,
+    6002,
+    5018
+   ],
+   "name": "Half Anniversary",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": ""
+  },
+  "210": {
+   "pickups": [
+    6105,
+    5090
+   ],
+   "name": "All-You-Can-Drink Milk to Grow Nice and BIG!!!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": "Beauvine Farm"
+  },
+  "209": {
+   "pickups": [
+    6104,
+    5089
+   ],
+   "name": "Country Soul You Won’t Find in the City, Nurtured by Sweat and Soil!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": "Beauvine Farm"
+  },
+  "208": {
+   "pickups": [
+    6103,
+    5088
+   ],
+   "name": "Beware! It's a Milky Epidemic! Adventurers are Turning into Holstein Cattle!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": "Beauvine Farm"
+  },
+  "207": {
+   "pickups": [
+    6102,
+    5087
+   ],
+   "name": "Forbidden Love Ablaze Behind Bars?! Expose the Ideal Man as a Traitorous Criminal Mind!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": "The Jail Lair of Valhalla"
+  },
+  "206": {
+   "pickups": [
+    6101,
+    6100
+   ],
+   "name": "Go Down Hard in Insanely Hardcore Play Behind Bars!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": "The Jail Lair of Valhalla"
+  },
+  "205": {
+   "pickups": [
+    5085,
+    6098
+   ],
+   "name": "Lover of Crime? Corrections will-Really Set Your Ass and Heart Straight?!",
+   "start": "6/26/2026",
+   "end": "8/7/2026",
+   "event": "The Jail Lair of Valhalla"
+  },
+  "204": {
+   "pickups": [
+    5115,
+    6133
+   ],
+   "name": "Featurin’ the Secret Gym… Meet the Brainwashing “Goggle-Wearing Men”! Welcome to the Black Market!",
+   "start": "6/12/2026",
+   "end": "7/24/2026",
+   "event": "Order Breakers"
+  },
+  "203": {
+   "pickups": [
+    6132,
+    5114
+   ],
+   "name": "Time to Get Naughty, Goody-Two-Shoes! Your Powers Run Far Deeper Than That!",
+   "start": "5/29/2026",
+   "end": "7/10/2026",
+   "event": "Order Breakers"
+  },
+  "202": {
+   "pickups": [
+    5084,
+    5083,
+    6097
+   ],
+   "name": "Fond Over Mountain Demons as You Bathe with ’em Right Here! Momiji Sento is Now Open at Night!",
+   "start": "5/22/2026",
+   "end": "7/3/2026",
+   "event": "Kyokugenryu"
+  },
+  "201": {
+   "pickups": [
+    5082,
+    6096
+   ],
+   "name": "Evil Demons on the Assault! Emergency Subjugating Robots on Deployment! Match Off: Hard-Core Trainin’ VS Adult-Level Subjugation!",
+   "start": "5/22/2026",
+   "end": "7/3/2026",
+   "event": "Kyokugenryu"
+  },
+  "200": {
+   "pickups": [
+    5081,
+    6095
+   ],
+   "name": "Teaching the Innermost Secrets of Pinning'Em Down with Our Kyokugenryu Jujitsu!!",
+   "start": "5/22/2026",
+   "end": "7/3/2026",
+   "event": "Kyokugenryu"
+  },
+  "199": {
+   "pickups": [
+    6131,
+    5113
+   ],
+   "name": "Who Knew Unleashin’ Your Dormant Power Could Feel SO Good!",
+   "start": "5/15/2026",
+   "end": "6/26/2026",
+   "event": "Order Breakers"
+  },
+  "198": {
+   "pickups": [
+    6130,
+    5112
+   ],
+   "name": "It’s Your Final Rally! Will it be The Way of the Martial Arts of the Way of the Gei?! Either Way, Your Team Captain is There to Cheer You On!",
+   "start": "5/1/2026",
+   "end": "6/12/2026",
+   "event": "Onigashima's Celebrity Hell Screen"
+  },
+  "197": {
+   "pickups": [
+    5111,
+    5110
+   ],
+   "name": "Dear Adventurer, You’re Our Diamond in the Rough! ‘Tis Your Debut to Showbiz!",
+   "start": "4/17/2026",
+   "end": "5/29/2026",
+   "event": "Onigashima's Celebrity Hell Screen"
+  },
+  "196": {
+   "pickups": [
+    5080,
+    6094,
+    5079
+   ],
+   "name": "Demons are hustlin’ and bustlin’! The Father of the Hour thrusts into the fray of unlicensed saunas… SOLO!",
+   "start": "4/17/2026",
+   "end": "5/29/2026",
+   "event": "The Demon's Partner"
+  },
+  "195": {
+   "pickups": [
+    5078,
+    6093
+   ],
+   "name": "Constant Close Contact in the Magical Den Sauna! Everything's Gotta Fall Into Place!",
+   "start": "4/17/2026",
+   "end": "5/29/2026",
+   "event": "The Demon's Partner"
+  },
+  "194": {
+   "pickups": [
+    6129,
+    5109
+   ],
+   "name": "A YokaiNet Extravaganza! Hikaru ☆ Gen-Jigoro’s Rise to Power!",
+   "start": "4/3/2026",
+   "end": "5/15/2026",
+   "event": "Onigashima's Celebrity Hell Screen"
+  },
+  "193": {
+   "pickups": [
+    5077,
+    5076,
+    6092
+   ],
+   "name": "Home Wrecker Swoopin’ in on Christmas Eve! Even Santa Needs Some Lovin’!",
+   "start": "3/19/2026",
+   "end": "5/1/2026",
+   "event": "Winter Date"
+  },
+  "192": {
+   "pickups": [
+    5075,
+    5074,
+    6091
+   ],
+   "name": "We’ve Hit 3 Years! Time to Head Off on Explosive Wintry Dates!",
+   "start": "3/19/2026",
+   "end": "5/1/2026",
+   "event": "Winter Date"
+  },
+  "191": {
+   "pickups": [
+    5108,
+    6128
+   ],
+   "name": "Sniper Confirmed: The Hyper-Charged Monster’s HUGE Secret!",
+   "start": "3/13/2026",
+   "end": "4/24/2026",
+   "event": "Big Game Hunting"
+  },
+  "190": {
+   "pickups": [
+    5107,
+    6127
+   ],
+   "name": "If You Wanna Take Down a HUGE Monster, Be Brave & Put Your Huge Weapon to the Test!",
+   "start": "2/27/2026",
+   "end": "4/10/2026",
+   "event": "Big Game Hunting"
+  },
+  "189": {
+   "pickups": [
+    5073,
+    6090
+   ],
+   "name": "The Headliners’ Foul, Underhanded Moves’ll Decide This Play-Off!",
+   "start": "2/20/2026",
+   "end": "4/3/2026",
+   "event": "Hero Time Ep. 2"
+  },
+  "188": {
+   "pickups": [
+    5072,
+    6089
+   ],
+   "name": "Your Bro’s Come Back as a Smashin’ Exec, BUT he’s “NOT GAY”!",
+   "start": "2/20/2026",
+   "end": "4/3/2026",
+   "event": "Hero Time Ep. 2"
+  },
+  "187": {
+   "pickups": [
+    5071,
+    6088
+   ],
+   "name": "If you like what you see, we ain’t stoppin’ ya!",
+   "start": "2/20/2026",
+   "end": "4/3/2026",
+   "event": "Hero Time Ep. 2"
+  },
+  "186": {
+   "pickups": [
+    5106,
+    6126
+   ],
+   "name": "CHOCOLATE SHOCKS! Go After the Monsters Raiding the Plantation!",
+   "start": "2/12/2026",
+   "end": "3/27/2026",
+   "event": "Big Game Hunting"
+  },
+  "185": {
+   "pickups": [
+    6124,
+    6125
+   ],
+   "name": "Win Races Like a Stud Magnet! Own Those Studs & Have Your Way with ALL the Adventurers You Want!",
+   "start": "1/30/2026",
+   "end": "3/13/2026",
+   "event": "Stallions Smash"
+  },
+  "184": {
+   "pickups": [
+    6122,
+    6123
+   ],
+   "name": "Strongest Stallions X Strongest Male Horses! The Owner Who Has Mastered Breeding Will Win The Derby!",
+   "start": "1/16/2026",
+   "end": "2/27/2026",
+   "event": "Stallions Smash"
+  },
+  "183": {
+   "pickups": [
+    5070,
+    6087
+   ],
+   "name": "Seadog for the Win Debut! Bringin' Home ALL Those Fine Guys!",
+   "start": "1/16/2026",
+   "end": "2/27/2026",
+   "event": "Deep Sea Delivery"
+  },
+  "182": {
+   "pickups": [
+    5069,
+    6085,
+    6086
+   ],
+   "name": "What Better Place to Deepen Your Bond with Your Buddy than the Bottom of the Sea! Time for a Heart-Throbbing Lair Expedition!",
+   "start": "1/16/2026",
+   "end": "2/27/2026",
+   "event": "Deep Sea Delivery"
+  },
+  "181": {
+   "pickups": [
+    6084,
+    5068,
+    5067
+   ],
+   "name": "Off to the Last Unexplored Place in El Dorado with a Crew of Fine Men!",
+   "start": "1/16/2026",
+   "end": "2/27/2026",
+   "event": "Deep Sea Delivery"
+  },
+  "180": {
+   "pickups": [
+    6121,
+    5105
+   ],
+   "name": "GALLOP ON! Win 20.26 Million Draco AS TOP HORSE!",
+   "start": "1/1/2026",
+   "end": "2/13/2026",
+   "event": ""
+  }
+ },
+ "eidos": {
+  "standard": [
+   3001,
+   3002,
+   3003,
+   3004,
+   3005,
+   3006,
+   3007,
+   3008,
+   3009,
+   3010,
+   3011,
+   3012,
+   4001,
+   4002,
+   4003,
+   4004,
+   4005,
+   4006,
+   4007,
+   4008,
+   4009,
+   4010,
+   5001,
+   5002,
+   5003,
+   5004,
+   5005,
+   5006,
+   5007,
+   5009,
+   5010,
+   5011,
+   5012,
+   5013,
+   5014,
+   5015,
+   5016,
+   5017,
+   5018,
+   5019,
+   5020,
+   5022,
+   5023,
+   5026,
+   5027,
+   5028,
+   5029,
+   5030,
+   5031,
+   5032,
+   5033,
+   5034,
+   5036,
+   5037,
+   5038,
+   5039,
+   5040,
+   5041,
+   5042,
+   5043,
+   5044,
+   6001,
+   6002,
+   6003,
+   6004,
+   6005,
+   6006,
+   6007,
+   6008,
+   6009,
+   6010,
+   6011,
+   6013,
+   6014,
+   6015,
+   6016,
+   6017,
+   6018,
+   6019,
+   6020,
+   6021,
+   6022,
+   6023,
+   6024,
+   6026,
+   6027,
+   6028,
+   6029,
+   6031,
+   6033,
+   6035,
+   6036,
+   6037,
+   6038,
+   6039,
+   6040
+  ],
+  "ether_only": [
+   3013,
+   3014,
+   3015,
+   3016,
+   3017,
+   3018,
+   3019,
+   3020,
+   3021,
+   3022,
+   3023,
+   3024,
+   3025,
+   3026,
+   3027,
+   3028,
+   3029,
+   3030,
+   3031,
+   3032,
+   5008,
+   5021,
+   5024,
+   6025
+  ],
+  "banners": {
+   "9": {
+    "pickups": [
+     5025,
+     5026,
+     6019,
+     6020
+    ],
+    "dur": "12/19/2025 - 1/30/2026"
+   },
+   "8": {
+    "pickups": [
+     5022,
+     5023,
+     6017,
+     6018
+    ],
+    "dur": "11/20/2025 - 1/2/2026"
+   },
+   "7": {
+    "pickups": [
+     5019,
+     5020,
+     6015,
+     6016
+    ],
+    "dur": "10/17/2025 - 11/28/2025"
+   },
+   "C2": {
+    "pickups": [],
+    "dur": "10/3/2025"
+   },
+   "6": {
+    "pickups": [
+     5017,
+     5018,
+     6013,
+     6014
+    ],
+    "dur": "8/22/2025 - 10/3/2025"
+   },
+   "C1": {
+    "pickups": [],
+    "dur": "7/25/2025-8/22/2025"
+   },
+   "5": {
+    "pickups": [
+     5015,
+     6011,
+     5016,
+     6012
+    ],
+    "dur": "6/13/2025 - 7/25/2025"
+   },
+   "4": {
+    "pickups": [
+     5013,
+     6009,
+     5014,
+     6010
+    ],
+    "dur": "4/25/2025 - 6/6/2025 Extended: 6/13/2025"
+   },
+   "3": {
+    "pickups": [
+     5011,
+     5012,
+     6007,
+     6008
+    ],
+    "dur": "3/14/2025 - 4/25/2025"
+   },
+   "2": {
+    "pickups": [
+     5009,
+     5010,
+     6005,
+     6006
+    ],
+    "dur": "1/31/2025 - 3/14/2025"
+   },
+   "1": {
+    "pickups": [
+     6001,
+     6004,
+     6002,
+     6003
+    ],
+    "dur": "12/20/2024 - 1/31/2025"
+   },
+   "18": {
+    "pickups": [
+     5043,
+     5044,
+     6039,
+     6040
+    ],
+    "dur": "11/5/2026 - 12/18/2026"
+   },
+   "17": {
+    "pickups": [
+     5041,
+     5042,
+     6037,
+     6038
+    ],
+    "dur": "9/18/2026 - 10/30/2026"
+   },
+   "16": {
+    "pickups": [
+     5039,
+     5040,
+     6035,
+     6036
+    ],
+    "dur": "9/4/2026 - 10/16/2026"
+   },
+   "15": {
+    "pickups": [
+     5038,
+     5037,
+     6034,
+     6033
+    ],
+    "dur": "7/17/2026 - 8/28/2026"
+   },
+   "14": {
+    "pickups": [
+     5035,
+     5036,
+     6030,
+     6031
+    ],
+    "dur": "7/3/2026 - 8/14/2026"
+   },
+   "13": {
+    "pickups": [
+     5033,
+     5034,
+     6028,
+     6029
+    ],
+    "dur": "6/19/2026 - 7/31/2026"
+   },
+   "C5": {
+    "pickups": [],
+    "dur": "6/19/2026"
+   },
+   "12": {
+    "pickups": [
+     5031,
+     5032,
+     6026,
+     6027
+    ],
+    "dur": "5/8/2026 - 6/19/2026"
+   },
+   "11": {
+    "pickups": [
+     6024,
+     6023,
+     5030,
+     5029
+    ],
+    "dur": "3/27/2026 - 5/8/2026"
+   },
+   "C4": {
+    "pickups": [],
+    "dur": "3/19/2026"
+   },
+   "10": {
+    "pickups": [
+     5027,
+     5028,
+     6021,
+     6022
+    ],
+    "dur": "2/6/2026 - 3/20/2026"
+   },
+   "C3": {
+    "pickups": [],
+    "dur": "1/30/2026"
+   }
+  }
+ },
+ "rates": {
+  "character": {
+   "6": 2,
+   "5": 10,
+   "4": 50,
+   "3": 38,
+   "pickup_each": 1,
+   "pickup_from": "3"
+  },
+  "eidos": {
+   "6": 2,
+   "5": 10,
+   "4": 50,
+   "3": 34,
+   "2": 4
+  },
+  "flyer": {
+   "1": 45,
+   "2": 35,
+   "3": 15,
+   "4": 4,
+   "5": 0.9,
+   "6": 0.1
+  },
+  "ether_per_dupe": {
+   "6": [
+    6,
+    10
+   ],
+   "5": [
+    5,
+    10
+   ],
+   "4": [
+    4,
+    10
+   ],
+   "3": [
+    4,
+    5
+   ],
+   "2": [
+    4,
+    1
+   ],
+   "1": [
+    4,
+    1
+   ],
+   "0": [
+    4,
+    1
+   ]
+  }
+ }
+}
